@@ -57,6 +57,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: "/%24",
+        destination: "/",
+        permanent: true,
+      },
+      {
         source: "/learnvv",
         destination: "/learn",
         permanent: true,
