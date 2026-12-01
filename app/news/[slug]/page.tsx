@@ -9,7 +9,6 @@ import {
   HistoricalNewsItem
 } from "@/lib/newsArchive";
 import Breadcrumbs from "@/components/common/Breadcrumbs";
-import AdBanner from "@/components/ads/AdBanner";
 import ToolCitationWidget from "@/components/common/ToolCitationWidget";
 import AuthoritativeCitations from "@/components/common/AuthoritativeCitations";
 import {
@@ -66,6 +65,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     ],
     alternates: {
       canonical: `https://www.bitcoincrypto.tech/news/${article.slug}`,
+    },
+    robots: {
+      index: false,
+      follow: true,
     },
     openGraph: {
       title: `${article.title} | BitcoinCrypto.tech`,
@@ -382,9 +385,6 @@ export default async function NewsArticlePage({ params }: PageProps) {
             )}
           </div>
         </article>
-
-        {/* AdSense Compliant Banner Slot */}
-        <AdBanner format="auto" />
 
         {/* Related News & Market Intelligence */}
         {relatedArticles.length > 0 && (

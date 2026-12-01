@@ -16,7 +16,6 @@ import {
   Calculator
 } from "lucide-react";
 import Breadcrumbs from "@/components/common/Breadcrumbs";
-import AdBanner from "@/components/ads/AdBanner";
 import AuthoritativeCitations from "@/components/common/AuthoritativeCitations";
 import ToolCitationWidget from "@/components/common/ToolCitationWidget";
 import AuthorBioBox from "@/components/common/AuthorBioBox";
@@ -59,6 +58,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     ],
     alternates: {
       canonical: canonicalUrl,
+    },
+    robots: {
+      index: false,
+      follow: true,
     },
     openGraph: {
       title,
@@ -357,9 +360,6 @@ export default async function ConceptDetailPage({ params }: PageProps) {
           toolUrl={`https://www.bitcoincrypto.tech/concepts/${guide.slug}`}
           description={guide.summary}
         />
-
-        {/* Google AdSense Compliant Banner Slot */}
-        <AdBanner format="auto" />
 
         {/* Explore More Concepts */}
         <section className="pt-8 border-t border-slate-200 dark:border-slate-800 space-y-4">

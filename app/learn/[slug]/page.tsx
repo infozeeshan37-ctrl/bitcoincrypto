@@ -18,7 +18,6 @@ import {
   Award 
 } from "lucide-react";
 import Breadcrumbs from "@/components/common/Breadcrumbs";
-import AdBanner from "@/components/ads/AdBanner";
 import ToolCitationWidget from "@/components/common/ToolCitationWidget";
 import AuthorBioBox from "@/components/common/AuthorBioBox";
 import LessonMasterclassExpansion from "@/components/learn/LessonMasterclassExpansion";
@@ -59,6 +58,10 @@ export async function generateMetadata({
     ],
     alternates: {
       canonical: `/learn/${article.slug}`,
+    },
+    robots: {
+      index: false,
+      follow: true,
     },
     openGraph: {
       title: `${article.title} - Chapter ${article.chapterNumber}`,
@@ -406,9 +409,6 @@ export default async function LearnLessonPage({
             </div>
           </div>
         )}
-
-        {/* AdSense Compliant Banner Slot */}
-        <AdBanner format="auto" />
 
         {/* Citation Hub */}
         <ToolCitationWidget

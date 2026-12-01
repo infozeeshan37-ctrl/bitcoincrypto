@@ -1,9 +1,5 @@
 import { MetadataRoute } from "next";
 import { articles } from "@/lib/blogData";
-import { coinPredictions } from "@/lib/coinPredictionsData";
-import { conceptGuides } from "@/lib/conceptsData";
-import { allArticles } from "@/lib/courseData";
-import { getUniqueNewsArticles } from "@/lib/newsArchive";
 import { authors } from "@/lib/authorsData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -154,15 +150,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  // 2. Dedicated Programmatic Coin AI Price Prediction Pages
-  const predictionRoutes: MetadataRoute.Sitemap = coinPredictions.map((coin) => ({
-    url: `${baseUrl}/predictions/${coin.slug}`,
-    lastModified: currentDate,
-    changeFrequency: "always",
-    priority: 0.9,
-  }));
-
-  // 3. Dedicated Individual Standalone Tool Pages
+  // 2. Dedicated Individual Standalone Tool Pages
   const dedicatedToolSlugs = [
     "trading-bot",
     "chart-terminal",
@@ -182,15 +170,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
-  // 4. Quantitative & Market Structure Concept Guides
-  const conceptRoutes: MetadataRoute.Sitemap = conceptGuides.map((guide) => ({
-    url: `${baseUrl}/concepts/${guide.slug}`,
-    lastModified: currentDate,
-    changeFrequency: "weekly",
-    priority: 0.8,
-  }));
-
-  // 5. Macro Research Desk Articles (16 In-Depth Articles)
+  // 3. Macro Research Desk Articles (Long-form In-Depth Articles)
   const blogRoutes: MetadataRoute.Sitemap = articles.map((art) => ({
     url: `${baseUrl}/blog/${art.slug}`,
     lastModified: currentDate,
@@ -198,30 +178,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
-  // 6. Complete 100-Article Crypto Learn Masterclass Lessons
-  const lessonRoutes: MetadataRoute.Sitemap = allArticles.map((lesson) => ({
-    url: `${baseUrl}/learn/${lesson.slug}`,
-    lastModified: currentDate,
-    changeFrequency: "weekly",
-    priority: 0.85,
-  }));
-
-  // 7. Individual News Wire & Macro Analysis Articles (130+ Articles)
-  const newsRoutes: MetadataRoute.Sitemap = getUniqueNewsArticles().map((article) => ({
-    url: `${baseUrl}/news/${article.slug}`,
-    lastModified: article.publishedAt || currentDate,
-    changeFrequency: "daily",
-    priority: 0.85,
-  }));
-
   return [
     ...staticRoutes,
     ...authorRoutes,
-    ...predictionRoutes,
     ...toolRoutes,
-    ...conceptRoutes,
     ...blogRoutes,
-    ...lessonRoutes,
-    ...newsRoutes,
   ];
 }

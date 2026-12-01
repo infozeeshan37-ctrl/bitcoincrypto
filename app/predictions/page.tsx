@@ -46,8 +46,8 @@ const PREDICTION_FAQS = [
     a: "All predictive models on BitcoinCrypto.tech are formulated strictly using deterministic quantitative Technical Analysis (Level-2 Order Book Imbalance, Cumulative Volume Delta taker acceleration, EMA ribbons, Wilder 14-period RSI momentum) and Fundamental macroeconomic indicators (US CPI inflation schedules, Federal Reserve interest rate odds, on-chain MVRV Z-Scores). Target envelopes are mathematically derived from 14-period Average True Range (ATR) volatility bands."
   },
   {
-    q: "How are the prediction accuracy and directional precision validated?",
-    a: "Our quantitative models utilize a rigorous Walk-Forward Out-of-Sample (OOS) backtesting protocol over 1,000+ rolling historical candles with zero lookahead bias. The directional confluence accuracy is currently calibrated at 73.8% with an average 1:3.2 risk-to-reward ratio and a 2.18 profit factor, accounting for simulated 0.04% exchange taker fees."
+    q: "How are the prediction models and directional signals validated?",
+    a: "Our quantitative models utilize a Walk-Forward Out-of-Sample (OOS) backtesting framework over rolling historical candles to prevent lookahead bias, incorporating simulated 0.04% exchange taker fees and ATR-based risk envelopes. All metrics are provided strictly for educational research and paper-trading study, as historical backtest behavior does not guarantee future market performance."
   },
   {
     q: "Is BitcoinCrypto.tech a betting, gambling, or custodial platform?",
