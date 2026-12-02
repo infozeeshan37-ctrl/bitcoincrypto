@@ -1,8 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
 import { articles } from "@/lib/blogData";
-import { coinPredictions } from "@/lib/coinPredictionsData";
-import { conceptGuides } from "@/lib/conceptsData";
-import { allArticles } from "@/lib/courseData";
 import { authors } from "@/lib/authorsData";
 
 export const dynamic = "force-dynamic";
@@ -38,9 +35,9 @@ function getAllSiteUrls(): string[] {
     `${baseUrl}/disclaimer`,
     `${baseUrl}/cookie-policy`,
     `${baseUrl}/sitemap`,
+    `${baseUrl}/llms.txt`,
+    `${baseUrl}/llms-full.txt`,
   ];
-
-  const predictionRoutes = coinPredictions.map((c) => `${baseUrl}/predictions/${c.slug}`);
 
   const dedicatedToolSlugs = [
     "trading-bot",
@@ -55,23 +52,14 @@ function getAllSiteUrls(): string[] {
     "whale-tracker",
   ];
   const toolRoutes = dedicatedToolSlugs.map((slug) => `${baseUrl}/tools/${slug}`);
-
-  const conceptRoutes = conceptGuides.map((g) => `${baseUrl}/concepts/${g.slug}`);
-
   const blogRoutes = articles.map((a) => `${baseUrl}/blog/${a.slug}`);
-
   const authorRoutes = authors.map((au) => `${baseUrl}/authors/${au.slug}`);
-
-  const lessonRoutes = allArticles.map((l) => `${baseUrl}/learn/${l.slug}`);
 
   return [
     ...staticRoutes,
-    ...predictionRoutes,
     ...toolRoutes,
-    ...conceptRoutes,
     ...blogRoutes,
     ...authorRoutes,
-    ...lessonRoutes,
   ];
 }
 

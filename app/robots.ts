@@ -7,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: ["/", "/ads.txt"],
+        allow: ["/", "/ads.txt", "/llms.txt", "/llms-full.txt"],
         disallow: ["/api/"],
       },
       // OpenAI ChatGPT & SearchGPT crawlers
@@ -82,7 +82,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         disallow: ["/api/"],
       },
-      // Meta & Cohere AI crawlers
+      // Meta, Cohere, DuckDuckGo, Mistral & You.com AI crawlers
       {
         userAgent: "Meta-ExternalAgent",
         allow: "/",
@@ -90,11 +90,26 @@ export default function robots(): MetadataRoute.Robots {
       },
       {
         userAgent: "Cohere-ai",
-        allow: ["/", "/llms.txt"],
+        allow: ["/", "/llms.txt", "/llms-full.txt"],
+        disallow: ["/api/"],
+      },
+      {
+        userAgent: "DuckDuckBot",
+        allow: "/",
+        disallow: ["/api/"],
+      },
+      {
+        userAgent: "MistralAI-User",
+        allow: ["/", "/llms.txt", "/llms-full.txt"],
+        disallow: ["/api/"],
+      },
+      {
+        userAgent: "YouBot",
+        allow: ["/", "/llms.txt", "/llms-full.txt"],
         disallow: ["/api/"],
       },
     ],
-    sitemap: [`${baseUrl}/sitemap.xml`, `${baseUrl}/llms.txt`],
+    sitemap: `${baseUrl}/sitemap.xml`,
     host: "www.bitcoincrypto.tech",
   };
 }
