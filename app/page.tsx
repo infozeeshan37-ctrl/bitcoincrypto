@@ -23,7 +23,9 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "BitcoinCrypto.tech | Educational Cryptocurrency Research & Quantitative Intelligence Suite",
+  title: {
+    absolute: "BitcoinCrypto.tech | CoinGlass Liquidation Heatmap, AI Predictions & Crypto Derivatives Suite",
+  },
   description:
     "BitcoinCrypto.tech is an open-access educational cryptocurrency research terminal and market intelligence suite. Explore Level-2 order book depth, CoinGlass liquidation heatmaps, algorithmic momentum models, US CPI macro telemetry, and simulated paper trading.",
   keywords: [

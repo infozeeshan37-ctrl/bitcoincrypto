@@ -46,14 +46,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!article) {
     return {
-      title: "Crypto News Article Not Found | BitcoinCrypto.tech",
+      title: "Crypto News Article Not Found",
     };
   }
 
   const cleanDescription = article.summary || article.paragraphs[0]?.slice(0, 160) || "Cryptocurrency market news and macroeconomic analysis.";
 
   return {
-    title: `${article.title} | Crypto News Wire | BitcoinCrypto.tech`,
+    title: `${article.title} | Crypto News Wire`,
     description: cleanDescription,
     keywords: [
       article.category.toLowerCase(),
@@ -67,7 +67,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       canonical: `https://www.bitcoincrypto.tech/news/${article.slug}`,
     },
     robots: {
-      index: false,
+      index: true,
       follow: true,
     },
     openGraph: {

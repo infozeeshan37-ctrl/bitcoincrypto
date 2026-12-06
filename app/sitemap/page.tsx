@@ -26,7 +26,7 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Complete HTML Sitemap & Platform Directory | BitcoinCrypto.tech",
+  title: "Complete HTML Sitemap & Platform Directory",
   description:
     "Comprehensive HTML directory of all 220+ pages on BitcoinCrypto.tech: 10 interactive crypto trading tools, 48 coin AI price predictions, 16 macro research papers, 100 masterclass lessons, and regulatory trust disclosures.",
   alternates: {

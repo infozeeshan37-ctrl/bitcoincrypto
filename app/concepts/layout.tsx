@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Cryptocurrency Financial Concepts, Market Microstructure & Masterclasses | BitcoinCrypto.tech",
+  title: "Cryptocurrency Financial Concepts, Market Microstructure & Masterclasses",
   description:
     "Institutional education masterclasses on Bitcoin market structure, order flow mechanics, derivatives funding rates, volatility regimes, and on-chain valuation models.",
   keywords: [

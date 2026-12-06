@@ -4,7 +4,7 @@ import MasterclassCrawlIndex from "@/components/learn/MasterclassCrawlIndex";
 import { courseChapters } from "@/lib/courseData";
 
 export const metadata: Metadata = {
-  title: "Crypto Learn: 100-Article Masterclass & Downloadable Chapter PDF eBooks | BitcoinCrypto.tech",
+  title: "Crypto Learn: 100-Article Masterclass & Downloadable Chapter PDF eBooks",
   description:
     "Master digital asset trading with our comprehensive 10-chapter masterclass spanning 100 original, human-written research articles and downloadable chapter PDF books. Master on-chain valuation, MVRV Z-Scores, market structure price action, Level-2 order book depth, CoinGlass liquidation squeeze cascades, and mathematical risk management.",
   keywords: [

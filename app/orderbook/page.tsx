@@ -7,9 +7,10 @@ import ToolCitationWidget from "@/components/common/ToolCitationWidget";
 import AuthoritativeCitations from "@/components/common/AuthoritativeCitations";
 import EducationalDisclaimerBanner from "@/components/common/EducationalDisclaimerBanner";
 import AdBanner from "@/components/ads/AdBanner";
+import { OrderbookPageJsonLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Crypto Order Flow Live & L2 Depth Scanner | BitcoinCrypto.tech",
+  title: "Crypto Order Flow Live & L2 Depth Scanner",
   description:
     "Free crypto order flow and Level-2 order book depth scanner: real-time Cumulative Volume Delta (CVD), bid/ask walls, whale tape & slippage simulator.",
   keywords: [
@@ -36,12 +37,21 @@ export const metadata: Metadata = {
     description:
       "Analyze institutional crypto order flow, liquidity walls, bid/ask depth imbalance ratios, and block taker sweeps in real time.",
     url: "https://www.bitcoincrypto.tech/orderbook",
+    siteName: "BitcoinCrypto.tech",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Crypto Order Flow Live & L2 Depth Scanner | BitcoinCrypto.tech",
+    description:
+      "Real-time Level-2 order book depth, Cumulative Volume Delta (CVD), and institutional liquidity walls.",
   },
 };
 
 export default function OrderbookPage() {
   return (
     <main className="min-h-screen bg-slate-50 dark:bg-slate-950 py-8 sm:py-12 transition-colors">
+      <OrderbookPageJsonLd />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <Breadcrumbs
           items={[

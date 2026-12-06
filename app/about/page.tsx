@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import AboutView from "@/components/about/AboutView";
 
 export const metadata: Metadata = {
-  title: "About BitcoinCrypto.tech | Platform Architecture, Methodology & Research Desk",
+  title: "About BitcoinCrypto.tech — Platform Architecture, Methodology & Research Desk",
   description:
     "Learn about BitcoinCrypto.tech - Institutional digital asset intelligence platform delivering real-time AI trading signals, Binance 5-minute price predictions, Coinglass liquidation heatmaps, and quantitative research.",
   alternates: {

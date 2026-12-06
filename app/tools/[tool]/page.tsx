@@ -240,7 +240,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const canonicalUrl = `https://www.bitcoincrypto.tech/tools/${tool.slug}`;
 
   return {
-    title,
+    title: tool.name,
     description: tool.description,
     keywords: tool.keywords,
     alternates: {

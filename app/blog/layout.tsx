@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Crypto Research Desk: Liquidation Heatmaps, Funding Rates & Macro Analysis | BitcoinCrypto.tech",
+  title: "Crypto Research Desk: Liquidation Heatmaps, Funding Rates & Macro Analysis",
   description:
     "Institutional cryptocurrency research papers: CoinGlass liquidation heatmap guides, perpetual funding rate basis arbitrage, Level-2 order book depth, Bitcoin DCA cycle math, and AI quantitative models.",
   keywords: [

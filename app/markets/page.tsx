@@ -4,9 +4,10 @@ import Breadcrumbs from "@/components/common/Breadcrumbs";
 import ToolCitationWidget from "@/components/common/ToolCitationWidget";
 import AuthoritativeCitations from "@/components/common/AuthoritativeCitations";
 import AdBanner from "@/components/ads/AdBanner";
+import { MarketsPageJsonLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Crypto Markets & Coin Rankings Live | Spot Prices, Volume & Market Cap — BitcoinCrypto.tech",
+  title: "Crypto Markets & Coin Rankings Live | Spot Prices, Volume & Market Cap",
   description: "Real-time cryptocurrency market cap rankings, 24h spot trading volume, top gainers/losers, interactive 7d sparklines, and Bitcoin dominance metrics on BitcoinCrypto.tech.",
   keywords: [
     "cryptocurrency market cap rankings",
@@ -27,12 +28,20 @@ export const metadata: Metadata = {
     title: "Crypto Markets & Coin Rankings | BitcoinCrypto.tech",
     description: "Real-time prices, 24h trading volume, top gainers, and dominance indexes across global crypto assets.",
     url: "https://www.bitcoincrypto.tech/markets",
+    siteName: "BitcoinCrypto.tech",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Crypto Markets & Coin Rankings Live | BitcoinCrypto.tech",
+    description: "Live cryptocurrency market cap rankings, 24h volume, and Bitcoin dominance metrics.",
   },
 };
 
 export default function MarketsPage() {
   return (
     <main className="min-h-screen bg-slate-50 dark:bg-slate-950 py-8 sm:py-12 transition-colors">
+      <MarketsPageJsonLd />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <Breadcrumbs items={[{ label: "Spot Markets", href: "/markets" }]} />
         <CoinMarketCapDashboard />

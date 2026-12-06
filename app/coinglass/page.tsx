@@ -9,7 +9,7 @@ import EducationalDisclaimerBanner from "@/components/common/EducationalDisclaim
 import { CoinglassPageJsonLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "CoinGlass Liquidation Heatmap Live [Free] | BitcoinCrypto.tech",
+  title: "CoinGlass Liquidation Heatmap Live [Free]",
   description:
     "Free live CoinGlass crypto liquidation heatmap. Track real-time Bitcoin & SOL liquidation levels, Binance & Bybit open interest, funding rates & short squeezes.",
   keywords: [

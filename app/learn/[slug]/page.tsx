@@ -38,7 +38,7 @@ export async function generateMetadata({
 
   if (!article) {
     return {
-      title: "Lesson Not Found | BitcoinCrypto.tech",
+      title: "Lesson Not Found",
     };
   }
 
@@ -47,7 +47,7 @@ export async function generateMetadata({
     : `Master ${article.title} with our quantitative digital asset curriculum.`;
 
   return {
-    title: `${article.title} | Crypto Masterclass | BitcoinCrypto.tech`,
+    title: `${article.title} | Crypto Masterclass`,
     description: cleanDescription,
     keywords: [
       ...article.keyConcepts,
@@ -60,7 +60,7 @@ export async function generateMetadata({
       canonical: `/learn/${article.slug}`,
     },
     robots: {
-      index: false,
+      index: true,
       follow: true,
     },
     openGraph: {

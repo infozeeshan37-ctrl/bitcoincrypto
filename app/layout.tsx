@@ -100,12 +100,21 @@ export const metadata: Metadata = {
     siteName: "BitcoinCrypto.tech",
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "BitcoinCrypto.tech — Live CoinGlass Liquidation Heatmap, AI Crypto Predictions & Order Flow Terminal",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "BitcoinCrypto.tech | Educational AI Crypto Market Intelligence & Prediction Tools",
     description: "Binance 5-minute next-candle price models, DeepQuant neural AI, Coinglass liquidation heatmaps, and L2 order book depth.",
     creator: "@bitcoincrypto",
+    images: ["/og-image.png"],
   },
   verification: {
     google: "udO3ekn-GvP9ijsju7oeWcay_BGJN-TzI9V7Gt3IvtE",

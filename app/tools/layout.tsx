@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Coinglass Liquidation Heatmap, AI Trading Signals & DCA Simulator | BitcoinCrypto.tech",
+  title: "CoinGlass Liquidation Heatmap, AI Trading Signals & DCA Simulator",
   description:
     "Real-time Coinglass liquidation heatmaps, multi-exchange crypto liquidation tracker, AI algorithmic trading signals, TradingView charts, and DCA compound profit simulators on BitcoinCrypto.tech.",
   keywords: [

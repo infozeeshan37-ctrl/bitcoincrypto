@@ -9,12 +9,19 @@ export interface BreadcrumbLink {
 }
 
 export default function Breadcrumbs({ items }: { items: BreadcrumbLink[] }) {
+  // Defensively strip any leading "Home" item so Home is never duplicated
+  const cleanItems = items.filter(
+    (item, idx) => !(idx === 0 && (item.label.trim().toLowerCase() === "home" || item.href === "/"))
+  );
+
   const jsonLdItems: BreadcrumbItem[] = [
     { name: "Home", url: "https://www.bitcoincrypto.tech" },
-    ...items.map((item) => ({
+    ...cleanItems.map((item) => ({
       name: item.label,
-      url: item.href ? `https://www.bitcoincrypto.tech${item.href}` : "https://www.bitcoincrypto.tech",
-    })),
+      ...(item.href
+        ? { url: item.href.startsWith("http") ? item.href : `https://www.bitcoincrypto.tech${item.href}` }
+        : {}),
+    })) as BreadcrumbItem[],
   ];
 
   return (
@@ -30,8 +37,8 @@ export default function Breadcrumbs({ items }: { items: BreadcrumbLink[] }) {
           <span>Home</span>
         </Link>
 
-        {items.map((item, idx) => {
-          const isLast = idx === items.length - 1;
+        {cleanItems.map((item, idx) => {
+          const isLast = idx === cleanItems.length - 1;
           return (
             <React.Fragment key={idx}>
               <ChevronRight className="w-3 h-3 text-slate-400 dark:text-slate-600 shrink-0" />

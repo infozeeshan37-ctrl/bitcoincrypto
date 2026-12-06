@@ -35,12 +35,12 @@ export async function generateMetadata({
 
   if (!author) {
     return {
-      title: "Author Not Found | BitcoinCrypto.tech",
+      title: "Author Not Found",
     };
   }
 
   return {
-    title: `${author.name} - ${author.role} | BitcoinCrypto.tech`,
+    title: `${author.name} - ${author.role}`,
     description: author.bio,
     robots: {
       index: true,

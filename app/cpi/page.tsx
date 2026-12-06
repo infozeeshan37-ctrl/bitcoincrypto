@@ -6,9 +6,10 @@ import Breadcrumbs from "@/components/common/Breadcrumbs";
 import AuthoritativeCitations from "@/components/common/AuthoritativeCitations";
 import ToolCitationWidget from "@/components/common/ToolCitationWidget";
 import AdBanner from "@/components/ads/AdBanner";
+import { CPIMacroPageJsonLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "US CPI Inflation Intelligence & AI Bitcoin Volatility Predictor | BitcoinCrypto.tech",
+  title: "US CPI Inflation Intelligence & AI Bitcoin Volatility Predictor",
   description:
     "Real-time US Bureau of Labor Statistics (BLS) CPI inflation calendar, historical crypto volatility reactions, Federal Reserve FOMC interest rate probabilities, and AI Bitcoin price scenario modeling.",
   keywords: [
@@ -30,12 +31,21 @@ export const metadata: Metadata = {
     description:
       "Predict upcoming CPI prints and examine historical crypto market reactions, Fed rate cut probabilities, and Bitcoin price scenarios.",
     url: "https://www.bitcoincrypto.tech/cpi",
+    siteName: "BitcoinCrypto.tech",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "US CPI Inflation Intelligence & AI Crypto Price Predictor | BitcoinCrypto.tech",
+    description:
+      "Live US CPI inflation calendar, Fed FOMC rate odds, and AI Bitcoin macro volatility scenarios.",
   },
 };
 
 export default function CPIPage() {
   return (
     <main className="min-h-screen bg-slate-50 dark:bg-slate-950 py-8 sm:py-12 transition-colors">
+      <CPIMacroPageJsonLd />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <Breadcrumbs
           items={[

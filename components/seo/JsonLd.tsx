@@ -664,3 +664,152 @@ export function WhaleOrdersPageJsonLd() {
   );
 }
 
+export function OrderbookPageJsonLd() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.bitcoincrypto.tech/orderbook#webpage",
+        url: "https://www.bitcoincrypto.tech/orderbook",
+        name: "Crypto Order Flow Live & L2 Depth Scanner | BitcoinCrypto.tech",
+        isPartOf: { "@id": "https://www.bitcoincrypto.tech/#website" },
+        description:
+          "Real-time Level-2 crypto order book depth scanner, Cumulative Volume Delta (CVD), bid/ask imbalance ratios, and slippage simulator.",
+        inLanguage: "en-US",
+      },
+      {
+        "@type": "SoftwareApplication",
+        name: "BitcoinCrypto Level-2 Order Book & CVD Scanner",
+        applicationCategory: "FinanceApplication",
+        operatingSystem: "Web",
+        url: "https://www.bitcoincrypto.tech/orderbook",
+        offers: { "@type": "Offer", price: "0.00", priceCurrency: "USD" },
+        featureList: [
+          "Live Level-2 Bid/Ask Order Book Depth Ladder",
+          "Real-Time Cumulative Volume Delta (CVD) Tracking",
+          "Order Book Imbalance (OBI) Ratio Scanner",
+          "Market Execution Slippage Simulator",
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "What is Level-2 order book depth in crypto trading?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Level-2 order book depth shows all resting limit buy (bid) and sell (ask) orders stacked at different price levels across an exchange, revealing institutional liquidity walls and potential support or resistance zones.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "How do you read Order Book Imbalance (OBI) and CVD together?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Order Book Imbalance measures passive resting liquidity on bids versus asks, while Cumulative Volume Delta (CVD) tracks aggressive market buy versus sell executions. Combining both reveals whether resting limit walls are absorbing aggressive takers or breaking down.",
+            },
+          },
+        ],
+      },
+    ],
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
+
+export function CPIMacroPageJsonLd() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.bitcoincrypto.tech/cpi#webpage",
+        url: "https://www.bitcoincrypto.tech/cpi",
+        name: "US CPI Inflation Intelligence & AI Bitcoin Volatility Predictor | BitcoinCrypto.tech",
+        isPartOf: { "@id": "https://www.bitcoincrypto.tech/#website" },
+        description:
+          "Real-time US Bureau of Labor Statistics (BLS) CPI inflation calendar, historical Bitcoin volatility reactions, Fed FOMC rate probabilities, and AI macro scenario modeling.",
+        inLanguage: "en-US",
+      },
+      {
+        "@type": "Dataset",
+        name: "US CPI Inflation Releases & Historical Bitcoin Volatility Dataset",
+        description:
+          "Historical US Consumer Price Index (CPI & Core CPI) prints paired with Federal Reserve FOMC interest rate decisions and Bitcoin spot volatility responses.",
+        url: "https://www.bitcoincrypto.tech/cpi",
+        creator: { "@id": "https://www.bitcoincrypto.tech/#organization" },
+        isAccessibleForFree: true,
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "How does US CPI inflation data affect Bitcoin and crypto prices?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Lower-than-expected US CPI inflation prints typically increase expectations for Federal Reserve interest rate cuts and dollar liquidity expansion, which tends to be bullish for Bitcoin and risk assets. Hotter CPI prints often trigger short-term risk-off volatility.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "When does the US Bureau of Labor Statistics (BLS) release CPI data?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "The US BLS releases monthly Consumer Price Index (CPI) reports around the 10th to 15th of each month at 8:30 AM Eastern Time (ET).",
+            },
+          },
+        ],
+      },
+    ],
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
+
+export function MarketsPageJsonLd() {
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.bitcoincrypto.tech/markets#webpage",
+        url: "https://www.bitcoincrypto.tech/markets",
+        name: "Crypto Markets & Coin Rankings Live | BitcoinCrypto.tech",
+        isPartOf: { "@id": "https://www.bitcoincrypto.tech/#website" },
+        description:
+          "Real-time cryptocurrency market capitalization rankings, 24h spot trading volume, top gainers and losers, 7-day sparklines, and Bitcoin dominance metrics.",
+        inLanguage: "en-US",
+      },
+      {
+        "@type": "Dataset",
+        name: "Live Cryptocurrency Spot Market Rankings & Volume Metrics",
+        description:
+          "Live spot cryptocurrency prices, circulating market capitalizations, 24-hour trading volumes, and Bitcoin dominance analytics.",
+        url: "https://www.bitcoincrypto.tech/markets",
+        creator: { "@id": "https://www.bitcoincrypto.tech/#organization" },
+        isAccessibleForFree: true,
+      },
+    ],
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
+

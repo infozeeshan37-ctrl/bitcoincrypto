@@ -4,7 +4,7 @@ import MasterclassCrawlIndex from "@/components/learn/MasterclassCrawlIndex";
 import { technicalChapters, learningTracks } from "@/lib/courseData";
 
 export const metadata: Metadata = {
-  title: "Technical Analysis Crypto Course: 60 Lessons on Price Action, Order Flow & Liquidations | BitcoinCrypto.tech",
+  title: "Technical Analysis Crypto Course: 60 Lessons on Price Action, Order Flow & Liquidations",
   description:
     "Master quantitative cryptocurrency technical analysis across 6 core chapters and 60 original human-written research lessons: candlestick auction theory, Level-2 order book depth, Cumulative Volume Delta (CVD), CoinGlass liquidation cascades, indicator confluence, and Kelly Criterion risk management. Includes downloadable PDF textbook.",
   keywords: [

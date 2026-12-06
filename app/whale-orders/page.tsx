@@ -9,7 +9,7 @@ import AdBanner from "@/components/ads/AdBanner";
 import { WhaleOrdersPageJsonLd } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Crypto Whale Orders & Large Trades Live | BitcoinCrypto.tech",
+  title: "Crypto Whale Orders & Large Trades Live",
   description:
     "Track live crypto whale orders & large institutional block trades. Real-time resting limit walls, iceberg orders & CoinGlass liquidity radar on Binance & Bybit.",
   keywords: [

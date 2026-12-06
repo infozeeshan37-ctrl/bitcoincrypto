@@ -4,7 +4,7 @@ import MasterclassCrawlIndex from "@/components/learn/MasterclassCrawlIndex";
 import { fundamentalChapters, learningTracks } from "@/lib/courseData";
 
 export const metadata: Metadata = {
-  title: "Fundamental Analysis Crypto Course: 40 Lessons on On-Chain Valuation, Macro Liquidity & Consensus | BitcoinCrypto.tech",
+  title: "Fundamental Analysis Crypto Course: 40 Lessons on On-Chain Valuation, Macro Liquidity & Consensus",
   description:
     "Master cryptocurrency fundamental analysis across 4 core chapters and 40 original human-written research lessons: Bitcoin Nakamoto consensus, Ethereum EVM & smart contracts, Federal Reserve macroeconomic liquidity & CPI inflation dynamics, and on-chain valuation cycle ratios (MVRV Z-Score, SOPR, NVT). Includes downloadable PDF textbook.",
   keywords: [

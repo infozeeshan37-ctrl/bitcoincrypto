@@ -18,7 +18,7 @@ import {
 import Breadcrumbs from "@/components/common/Breadcrumbs";
 
 export const metadata: Metadata = {
-  title: "Authors & Quantitative Research Board | BitcoinCrypto.tech",
+  title: "Authors & Quantitative Research Board",
   description: "Meet the quantitative developers, macroeconomic analysts, and digital asset researchers behind BitcoinCrypto.tech's institutional market intelligence.",
   alternates: {
     canonical: "/authors",
