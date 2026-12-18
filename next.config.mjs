@@ -81,6 +81,11 @@ const nextConfig = {
         destination: "/blog/on-chain-valuation-metrics-mvrv-and-sopr",
         permanent: true,
       },
+      {
+        source: "/blog/the-mathematics-of-dca-in-crypto",
+        destination: "/blog/bitcoin-dca-strategy-math-dynamic-value-averaging-halving-cycles",
+        permanent: true,
+      },
     ];
   },
 };
