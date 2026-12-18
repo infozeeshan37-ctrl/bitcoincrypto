@@ -53,9 +53,35 @@ export const metadata: Metadata = {
 };
 
 export default function CoinglassPage() {
+  const datasetSchema = {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "CoinGlass Crypto Liquidation Heatmap & Multi-Exchange Open Interest Dataset",
+    "description": "Real-time cryptocurrency derivatives dataset tracking 24h liquidation cascades, resting leverage clusters, perpetual funding rates, and open interest across Binance, Bybit, OKX, and Deribit.",
+    "url": "https://www.bitcoincrypto.tech/coinglass",
+    "creator": {
+      "@type": "Organization",
+      "name": "BitcoinCrypto.tech",
+      "url": "https://www.bitcoincrypto.tech",
+    },
+    "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "isAccessibleForFree": true,
+    "variableMeasured": [
+      "24h Liquidation Volume",
+      "Perpetual Funding Rate",
+      "Open Interest",
+      "Long/Short Ratio",
+      "Liquidation Cluster Price"
+    ],
+  };
+
   return (
     <main className="min-h-screen bg-slate-50 dark:bg-slate-950 py-8 sm:py-12 transition-colors">
       <CoinglassPageJsonLd />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(datasetSchema) }}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "CoinGlass Liquidation Heatmap", href: "/coinglass" }]} />
         

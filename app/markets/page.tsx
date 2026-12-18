@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import CoinMarketCapDashboard from "@/components/markets/CoinMarketCapDashboard";
 import Breadcrumbs from "@/components/common/Breadcrumbs";
 import ToolCitationWidget from "@/components/common/ToolCitationWidget";
 import AuthoritativeCitations from "@/components/common/AuthoritativeCitations";
 import AdBanner from "@/components/ads/AdBanner";
 import { MarketsPageJsonLd } from "@/components/seo/JsonLd";
+import { coinPredictions } from "@/lib/coinPredictionsData";
+import { formatPrice } from "@/lib/aiSignalEngine";
 
 export const metadata: Metadata = {
   title: "Crypto Markets & Coin Rankings Live | Spot Prices, Volume & Market Cap",
@@ -45,6 +48,74 @@ export default function MarketsPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <Breadcrumbs items={[{ label: "Spot Markets", href: "/markets" }]} />
         <CoinMarketCapDashboard />
+
+        {/* Server-Rendered CoinMarketCap-Style Quantitative Directory & Forecast Table (Crawlable HTML) */}
+        <section className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-4">
+            <div>
+              <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+                Top Cryptocurrency Benchmarks &amp; AI Forecast Directory ({coinPredictions.length} Assets)
+              </h2>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                Direct index of tracked cryptocurrencies with benchmark spot prices, market capitalizations, 30-day quantitative targets, and 2026–2030 forecast reports.
+              </p>
+            </div>
+            <Link
+              href="/predictions"
+              className="text-xs font-bold text-amber-600 dark:text-amber-400 hover:underline shrink-0"
+            >
+              Open Full Prediction Engine &rarr;
+            </Link>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-slate-50 dark:bg-slate-800/70 text-slate-600 dark:text-slate-300 font-mono font-bold uppercase border-b border-slate-200 dark:border-slate-800">
+                <tr>
+                  <th className="px-4 py-3">#</th>
+                  <th className="px-4 py-3">Asset</th>
+                  <th className="px-4 py-3">Category</th>
+                  <th className="px-4 py-3">Benchmark Price</th>
+                  <th className="px-4 py-3">Market Cap</th>
+                  <th className="px-4 py-3">30d Target</th>
+                  <th className="px-4 py-3">Signal</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                {coinPredictions.map((coin, idx) => (
+                  <tr key={coin.slug} className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+                    <td className="px-4 py-3 font-mono text-slate-400">{idx + 1}</td>
+                    <td className="px-4 py-3 font-bold">
+                      <Link
+                        href={`/predictions/${coin.slug}`}
+                        className="text-slate-900 dark:text-white hover:text-amber-500 transition flex items-center gap-1.5"
+                      >
+                        <span>{coin.name}</span>
+                        <span className="text-[10px] font-mono text-slate-400">({coin.symbol})</span>
+                      </Link>
+                    </td>
+                    <td className="px-4 py-3 text-slate-500 dark:text-slate-400">{coin.category}</td>
+                    <td className="px-4 py-3 font-mono font-bold text-slate-900 dark:text-white">
+                      ${formatPrice(coin.currentPriceUsd)}
+                    </td>
+                    <td className="px-4 py-3 font-mono text-slate-600 dark:text-slate-300">{coin.marketCap}</td>
+                    <td className="px-4 py-3 font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                      ${formatPrice(coin.forecasts.horizon30d.targetPrice)} ({coin.forecasts.horizon30d.projectedReturn})
+                    </td>
+                    <td className="px-4 py-3">
+                      <Link
+                        href={`/predictions/${coin.slug}`}
+                        className="text-[11px] font-mono font-bold text-amber-600 dark:text-amber-400 hover:underline"
+                      >
+                        {coin.primarySignal} &rarr;
+                      </Link>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
         
         {/* Institutional Spot Market Microstructure & Valuation Guide */}
         <section className="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-10 border border-slate-200 dark:border-slate-800 shadow-sm space-y-8">

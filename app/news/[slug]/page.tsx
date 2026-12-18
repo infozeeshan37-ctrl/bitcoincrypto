@@ -8,6 +8,7 @@ import {
   HISTORICAL_NEWS_ARCHIVE,
   HistoricalNewsItem
 } from "@/lib/newsArchive";
+import { coinPredictions } from "@/lib/coinPredictionsData";
 import Breadcrumbs from "@/components/common/Breadcrumbs";
 import ToolCitationWidget from "@/components/common/ToolCitationWidget";
 import AuthoritativeCitations from "@/components/common/AuthoritativeCitations";
@@ -93,6 +94,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       creator: "@bitcoincrypto",
     },
   };
+}
+
+function getCoinPredictionHref(symbol: string, name: string): string {
+  const cleanSym = symbol.replace(/USDT$/i, "").toUpperCase();
+  const match = coinPredictions.find(
+    (c) => c.symbol.toUpperCase() === cleanSym || c.name.toLowerCase() === name.toLowerCase()
+  );
+  return match ? `/predictions/${match.slug}` : "/markets";
 }
 
 function getAuthorSlug(authorName: string): string {
@@ -333,13 +342,14 @@ export default async function NewsArticlePage({ params }: PageProps) {
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {article.affectedCoins.map((coin, idx) => (
-                  <div
+                  <Link
                     key={idx}
-                    className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 flex items-center justify-between"
+                    href={getCoinPredictionHref(coin.symbol, coin.name)}
+                    className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 hover:border-amber-400 dark:hover:border-amber-400 transition flex items-center justify-between group"
                   >
                     <div>
-                      <div className="text-xs font-bold text-slate-900 dark:text-white">
-                        {coin.name} ({coin.symbol})
+                      <div className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-amber-500 transition">
+                        {coin.name} ({coin.symbol}) &rarr;
                       </div>
                       {coin.expectedRange && (
                         <div className="text-[10px] text-slate-400 font-mono mt-0.5">
@@ -358,7 +368,7 @@ export default async function NewsArticlePage({ params }: PageProps) {
                     >
                       {coin.impact}
                     </span>
-                  </div>
+                  </Link>
                 ))}
               </div>
             </div>

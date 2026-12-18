@@ -49,8 +49,34 @@ export const metadata: Metadata = {
 };
 
 export default function OrderbookPage() {
+  const datasetSchema = {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "Real-Time Level-2 Crypto Order Book Depth & Cumulative Volume Delta (CVD) Dataset",
+    "description": "High-frequency Level-2 central limit order book (CLOB) depth dataset tracking bid/ask resting liquidity walls, order book imbalance (OBI), and Cumulative Volume Delta (CVD).",
+    "url": "https://www.bitcoincrypto.tech/orderbook",
+    "creator": {
+      "@type": "Organization",
+      "name": "BitcoinCrypto.tech",
+      "url": "https://www.bitcoincrypto.tech",
+    },
+    "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "isAccessibleForFree": true,
+    "variableMeasured": [
+      "Bid Depth Volume",
+      "Ask Depth Volume",
+      "Order Book Imbalance (OBI)",
+      "Cumulative Volume Delta (CVD)",
+      "Execution Slippage"
+    ],
+  };
+
   return (
     <main className="min-h-screen bg-slate-50 dark:bg-slate-950 py-8 sm:py-12 transition-colors">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(datasetSchema) }}
+      />
       <OrderbookPageJsonLd />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <Breadcrumbs
