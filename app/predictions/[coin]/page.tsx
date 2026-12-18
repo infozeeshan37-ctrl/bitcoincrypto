@@ -103,7 +103,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       creator: "@bitcoincrypto",
     },
     robots: {
-      index: true,
+      index: false,
       follow: true,
     },
   };

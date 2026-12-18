@@ -1,10 +1,6 @@
 import { MetadataRoute } from "next";
 import { articles } from "@/lib/blogData";
 import { authors } from "@/lib/authorsData";
-import { coinPredictions } from "@/lib/coinPredictionsData";
-import { conceptGuides } from "@/lib/conceptsData";
-import { allArticles } from "@/lib/courseData";
-import { getUniqueNewsArticles } from "@/lib/newsArchive";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.bitcoincrypto.tech";
@@ -188,46 +184,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
-  // 4. Dedicated Coin AI Price Prediction Pages
-  const predictionRoutes: MetadataRoute.Sitemap = coinPredictions.map((coin) => ({
-    url: `${baseUrl}/predictions/${coin.slug}`,
-    lastModified: currentDate,
-    changeFrequency: "hourly",
-    priority: 0.9,
-  }));
-
-  // 5. Quantitative & Market Structure Concept Guides
-  const conceptRoutes: MetadataRoute.Sitemap = conceptGuides.map((guide) => ({
-    url: `${baseUrl}/concepts/${guide.slug}`,
-    lastModified: currentDate,
-    changeFrequency: "weekly",
-    priority: 0.8,
-  }));
-
-  // 6. Complete 100-Article Crypto Learn Masterclass Lessons
-  const lessonRoutes: MetadataRoute.Sitemap = allArticles.map((lesson) => ({
-    url: `${baseUrl}/learn/${lesson.slug}`,
-    lastModified: currentDate,
-    changeFrequency: "weekly",
-    priority: 0.85,
-  }));
-
-  // 7. Crypto News & Macroeconomic Analysis Archive Articles
-  const newsRoutes: MetadataRoute.Sitemap = getUniqueNewsArticles().map((item) => ({
-    url: `${baseUrl}/news/${item.slug}`,
-    lastModified: currentDate,
-    changeFrequency: "daily",
-    priority: 0.8,
-  }));
-
   return [
     ...staticRoutes,
     ...authorRoutes,
     ...toolRoutes,
     ...blogRoutes,
-    ...predictionRoutes,
-    ...conceptRoutes,
-    ...lessonRoutes,
-    ...newsRoutes,
   ];
 }
