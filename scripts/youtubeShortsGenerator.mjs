@@ -146,15 +146,15 @@ Explore all powerhouse tabs completely free (Zero signup required):
       category: "Step-by-Step Tutorial: How to Find Bitcoin Predictions",
       title: "🎯 How To Find Bitcoin AI Predictions in Under 10 Seconds! 📈 #Shorts",
       targetUrl: "https://www.bitcoincrypto.tech/predictions/bitcoin",
-      template: "five_minute",
+      template: "step_by_step",
       visuals: [
-        "[0:00 - 0:04] Hook: Finger tapping smartphone screen with neon prompt: 'HOW TO FIND BITCOIN PREDICTIONS'",
-        "[0:04 - 0:10] Step 1: Cursor clicks 'Predictions' in the top header menu",
-        "[0:10 - 0:16] Step 2: Clicks 'Bitcoin (BTC)' — page smoothly loads live order book & AI target reticle",
-        "[0:16 - 0:22] Step 3: Zoom into 5-Minute, 1-Hour & 24-Hour targets, stop-loss and 94% AI confidence score",
-        "[0:22 - 0:28] Outro: Animated finger pointing to Link in Bio with pulsing 'Try Free Now' badge"
+        "[0:00 - 0:02] Hook: Viral 4K Title Card: 'HOW TO FIND BITCOIN PREDICTIONS' with 3D glowing BTC",
+        "[0:02 - 0:08] Step 1: Real website homepage opens, showing all top menu tabs (Markets, Predictions, Whales, Heatmap)",
+        "[0:08 - 0:16] Step 2: Animated cursor glides across the top menu, hovers and clicks on the Predictions tab",
+        "[0:16 - 0:26] Step 3: Predictions page opens, cursor selects Bitcoin (BTC), revealing live scalp target, stop-loss & order book imbalance",
+        "[0:26 - 0:34] Outro: Full bitcoincrypto.tech URL with pulsing '100% Free • Link in Bio' CTA"
       ],
-      voiceover: "Want to know where Bitcoin is heading before the next candle prints? Here is how to find AI predictions on BitcoinCrypto dot tech in under ten seconds. Step one: open BitcoinCrypto dot tech on your phone or PC. Step two: click the Predictions tab in the top menu. Step three: select Bitcoin. That is it! Right on your screen, our quantitative model calculates the next five-minute, one-hour, and twenty-four-hour price targets, dynamic stop-loss levels, and live order book imbalance scores! You can see whether smart money is accumulating or distributing before retail even notices. Try it completely free right now on BitcoinCrypto dot tech. Link in bio!",
+      voiceover: "Want to know where Bitcoin is heading before the next candle prints? Here is how to find Bitcoin's AI price predictions on BitcoinCrypto dot tech in under ten seconds! Step one: open BitcoinCrypto dot tech on your phone or PC. Step two: look at the front menu right here, showing all our tabs—Markets, Predictions, Whale Orders, and Heatmaps. Click on the Predictions tab. Step three: select Bitcoin. Look at what opens! Our quantitative model immediately calculates the next five-minute scalp target, twenty-four hour breakout target, dynamic stop-loss, and real-time order book imbalance! You can see whether smart money is buying or selling before retail even notices. Test it one hundred percent free right now on BitcoinCrypto dot tech. Tap the link in bio!",
       description: `Step-by-step tutorial: How to find live Bitcoin AI price predictions, next-candle targets, and quantitative confidence scores on BitcoinCrypto.tech! 🎯
 
 Check live Bitcoin AI predictions 100% free:

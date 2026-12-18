@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0">
+  <title>BitcoinCrypto.tech — Step-by-Step Website Tutorial</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      user-select: none;
+    }
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #030612;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #ffffff;
+      position: relative;
+    }
+
+    /* Master Top Neon Progress Bar */
+    .progress-bar-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      z-index: 99999;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00f0ff, #00ff88, #ffd700);
+      box-shadow: 0 0 25px rgba(0, 255, 136, 0.9);
+      transition: width 0.04s linear;
+    }
+
+    /* Authentic Human Virtual Mouse Cursor (Dual State: Arrow & Hand) */
+    .virtual-cursor {
+      position: absolute;
+      width: 76px;
+      height: 76px;
+      z-index: 99000;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 22px rgba(0, 240, 255, 0.9));
+      transform-origin: 6px 6px;
+      transition: transform 0.06s ease-out;
+    }
+    .virtual-cursor.clicking {
+      transform: scale(0.85) translate(-3px, -3px);
+    }
+    .cursor-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Expanding Click Ripple Shockwave */
+    .click-shockwave {
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 5px solid #00f0ff;
+      background: radial-gradient(circle, rgba(0, 240, 255, 0.45) 0%, rgba(0, 255, 136, 0.15) 50%, transparent 75%);
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0;
+      z-index: 98900;
+      pointer-events: none;
+    }
+    .click-shockwave.gold-ripple {
+      border-color: #ffd700;
+      background: radial-gradient(circle, rgba(255, 215, 0, 0.5) 0%, rgba(247, 147, 26, 0.2) 50%, transparent 75%);
+    }
+    .click-shockwave.active-ripple {
+      animation: rippleAnim 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes rippleAnim {
+      0% { transform: translate(-50%, -50%) scale(0.15); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(2.2); opacity: 0; }
+    }
+
+    /* Step Banner Callout */
+    .step-badge-banner {
+      position: absolute;
+      top: 114px;
+      left: 36px;
+      right: 36px;
+      background: rgba(8, 14, 28, 0.96);
+      border: 2.5px solid #00f0ff;
+      border-radius: 24px;
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 10px 40px rgba(0, 240, 255, 0.4), inset 0 0 20px rgba(0, 240, 255, 0.15);
+      z-index: 9000;
+      backdrop-filter: blur(12px);
+    }
+    .step-badge-title {
+      font-size: 24px;
+      font-weight: 950;
+      color: #00f0ff;
+      letter-spacing: 1.5px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .step-badge-action {
+      font-size: 22px;
+      font-weight: 850;
+      background: rgba(0, 255, 136, 0.18);
+      border: 1.5px solid #00ff88;
+      padding: 6px 18px;
+      border-radius: 16px;
+      color: #00ff88;
+    }
+
+    /* Interactive Website Elements Overlay */
+    .interactive-element {
+      position: absolute;
+      border-radius: 18px;
+      pointer-events: none;
+      transition: all 0.12s cubic-bezier(0.2, 0.8, 0.2, 1);
+      z-index: 6000;
+    }
+    .interactive-element.hovered {
+      border: 3.5px solid #00f0ff;
+      background: rgba(0, 240, 255, 0.18);
+      box-shadow: 0 0 35px rgba(0, 240, 255, 0.8), inset 0 0 18px rgba(0, 240, 255, 0.3);
+    }
+    .interactive-element.hovered-gold {
+      border: 3.5px solid #ffd700;
+      background: rgba(255, 215, 0, 0.18);
+      box-shadow: 0 0 45px rgba(255, 215, 0, 0.8), inset 0 0 22px rgba(255, 215, 0, 0.25);
+    }
+    .interactive-element.clicked {
+      transform: scale(0.95);
+      border-color: #00ff88 !important;
+      background: rgba(0, 255, 136, 0.35) !important;
+      box-shadow: 0 0 50px rgba(0, 255, 136, 0.9) !important;
+    }
+
+    /* Highlight Target Reticle */
+    .target-highlight-box {
+      position: absolute;
+      border: 3.5px solid #00ff88;
+      border-radius: 20px;
+      box-shadow: 0 0 45px rgba(0, 255, 136, 0.75), inset 0 0 25px rgba(0, 255, 136, 0.25);
+      z-index: 8500;
+      pointer-events: none;
+      animation: targetPulse 1.8s infinite ease-in-out;
+    }
+    @keyframes targetPulse {
+      0%, 100% { transform: scale(1.0); box-shadow: 0 0 35px rgba(0, 255, 136, 0.6); }
+      50% { transform: scale(1.02); box-shadow: 0 0 65px rgba(0, 240, 255, 0.9); border-color: #00f0ff; }
+    }
+
+    /* ============================================================== */
+    /* SCENE 0: VIRAL 4K THUMBNAIL (0.0s - 1.8s)                      */
+    /* ============================================================== */
+    #scene0 {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      background: radial-gradient(circle at 50% 38%, #0f224a 0%, #030612 80%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 48px;
+      text-align: center;
+      z-index: 10000;
+    }
+    .thumb-badge {
+      background: rgba(0, 255, 136, 0.18);
+      border: 3.5px solid #00ff88;
+      color: #00ff88;
+      font-size: 32px;
+      font-weight: 950;
+      padding: 14px 44px;
+      border-radius: 44px;
+      letter-spacing: 2px;
+      box-shadow: 0 0 45px rgba(0, 255, 136, 0.7);
+      margin-bottom: 40px;
+      text-transform: uppercase;
+    }
+    .thumb-h1 {
+      font-size: 82px;
+      line-height: 1.15;
+      font-weight: 950;
+      color: #ffffff;
+      margin-bottom: 30px;
+      text-shadow: 0 8px 45px rgba(0, 0, 0, 0.95);
+    }
+    .thumb-h1 .gold {
+      background: linear-gradient(90deg, #ffd700, #ffb347);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .thumb-h1 .cyan {
+      background: linear-gradient(90deg, #00f0ff, #00ff88);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .thumb-btc-emblem {
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #f7931a 0%, #d87d0e 75%, transparent 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 130px;
+      font-weight: 950;
+      color: #ffffff;
+      box-shadow: 0 0 110px rgba(247, 147, 26, 0.95), inset 0 0 40px #ffffff;
+      margin: 30px 0;
+      border: 5px solid #ffffff;
+    }
+    .thumb-bullets {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      width: 100%;
+      margin-top: 30px;
+    }
+    .thumb-bullet {
+      background: rgba(15, 23, 42, 0.95);
+      border: 2px solid rgba(0, 240, 255, 0.4);
+      border-radius: 22px;
+      padding: 20px 24px;
+      font-size: 24px;
+      font-weight: 900;
+      color: #e2e8f0;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
+    }
+
+    /* ============================================================== */
+    /* SCENE 1: REAL HOMEPAGE & MENU TABS (1.8s - 18.5s)              */
+    /* ============================================================== */
+    #scene1 {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      background: #030612 url('assets/screen_home.jpg') top center / 1080px 1920px no-repeat;
+      display: none;
+      z-index: 5000;
+    }
+
+    /* ============================================================== */
+    /* SCENE 2: REAL PREDICTIONS HUB (18.5s - 26.5s)                  */
+    /* ============================================================== */
+    #scene2 {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      background: #030612 url('assets/screen_predictions.jpg') top center / 1080px 1920px no-repeat;
+      display: none;
+      z-index: 5000;
+    }
+
+    /* ============================================================== */
+    /* SCENE 3: REAL BITCOIN DASHBOARD SCROLL (26.5s - 43.0s)         */
+    /* ============================================================== */
+    #scene3 {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      display: none;
+      background: #030612;
+      z-index: 5000;
+    }
+    .btc-scroll-container {
+      width: 1080px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      will-change: transform;
+    }
+    .btc-scroll-img {
+      width: 1080px;
+      height: 3200px;
+      display: block;
+    }
+
+    /* ============================================================== */
+    /* SCENE 4: VIRAL OUTRO CTA OVERLAY (43.0s - End)                 */
+    /* ============================================================== */
+    #scene4 {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      background: radial-gradient(circle at 50% 50%, rgba(13, 26, 56, 0.95) 0%, rgba(3, 6, 18, 0.98) 85%);
+      backdrop-filter: blur(16px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 48px;
+      text-align: center;
+      z-index: 9500;
+    }
+    .outro-box {
+      background: rgba(10, 18, 40, 0.95);
+      border: 3.5px solid #00ff88;
+      box-shadow: 0 0 70px rgba(0, 255, 136, 0.5), inset 0 0 35px rgba(0, 255, 136, 0.2);
+      border-radius: 44px;
+      padding: 56px 40px;
+      width: 100%;
+    }
+    .outro-pill {
+      background: rgba(0, 255, 136, 0.15);
+      border: 2.5px solid #00ff88;
+      color: #00ff88;
+      font-size: 28px;
+      font-weight: 950;
+      padding: 10px 32px;
+      border-radius: 36px;
+      display: inline-block;
+      margin-bottom: 24px;
+    }
+    .outro-domain {
+      display: inline-block;
+      background: rgba(0, 240, 255, 0.15);
+      border: 3px solid #00f0ff;
+      border-radius: 40px;
+      padding: 20px 48px;
+      font-size: 48px;
+      font-weight: 950;
+      color: #ffffff;
+      text-shadow: 0 0 35px rgba(0, 240, 255, 0.85);
+      margin: 28px 0;
+    }
+    .outro-btn {
+      background: linear-gradient(90deg, #00ff88, #00f0ff);
+      color: #030611;
+      font-size: 40px;
+      font-weight: 950;
+      padding: 24px 54px;
+      border-radius: 40px;
+      box-shadow: 0 12px 50px rgba(0, 255, 136, 0.7);
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Progress Bar -->
+  <div class="progress-bar-container">
+    <div class="progress-bar-fill" id="progressBar"></div>
+  </div>
+
+  <!-- Authentic Human Virtual Mouse Cursor (Dual State: Arrow & Hand) -->
+  <div class="virtual-cursor" id="virtualCursor">
+    <!-- State 1: Natural OS Arrow Cursor -->
+    <svg id="cursorArrow" class="cursor-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M5 3L22 19L14 20.5L10 30L6 28L10 20.5L5 20.5L5 3Z" fill="#ffffff" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M6.5 5.5L19 17.5L13.5 18.5L9.5 27.5L7.5 26.5L11.5 18.5L6.5 18.5L6.5 5.5Z" fill="#00f0ff"/>
+    </svg>
+    <!-- State 2: Web Hand Pointer Finger -->
+    <svg id="cursorPointer" class="cursor-svg" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: none;">
+      <path d="M12 4V18L9 16C7.5 15 5.5 16.5 6.5 18.5L12 29.5H24C26 29.5 27.5 28 27.5 25V14C27.5 12 25 12 25 14V13C25 11 22.5 11 22.5 13V12C22.5 10 20 10 20 12V4C20 2 17 2 17 4V15L12 4Z" fill="#ffffff" stroke="#000000" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M13.5 6V18L10 16.5C9 15.5 8 16.5 8.5 17.5L13.5 27.5H23C24.5 27.5 25.5 26.5 25.5 24.5V14.5C25.5 13.5 24 13.5 24 14.5V13.5C24 12.5 22 12.5 22 13.5V12.5C22 11.5 19.5 11.5 19.5 12.5V6C19.5 4.5 17.5 4.5 17.5 6V15.5L13.5 6Z" fill="#ffd700"/>
+    </svg>
+  </div>
+  <div class="click-shockwave" id="clickShockwave"></div>
+
+  <!-- Dynamic Step Banner -->
+  <div class="step-badge-banner" id="stepBanner" style="display: none;">
+    <div class="step-badge-title" id="stepTitle">
+      <span>STEP 1: OPEN WEBSITE</span>
+    </div>
+    <div class="step-badge-action" id="stepAction">bitcoincrypto.tech</div>
+  </div>
+
+  <!-- Target Highlight Reticle -->
+  <div class="target-highlight-box" id="targetBox" style="display: none;"></div>
+
+  <!-- ============================================== -->
+  <!-- SCENE 0: VIRAL 4K THUMBNAIL (0.0s - 1.8s)      -->
+  <!-- ============================================== -->
+  <div id="scene0">
+    <div class="thumb-badge">⚡ 100% FREE QUANTITATIVE TERMINAL</div>
+    <h1 class="thumb-h1">
+      HOW TO FIND <br>
+      <span class="gold">BITCOIN AI</span> <br>
+      <span class="cyan">PREDICTIONS</span>
+    </h1>
+    <div class="thumb-btc-emblem">₿</div>
+    <div class="thumb-bullets">
+      <div class="thumb-bullet">⏱️ 5-MIN SCALP ARENA</div>
+      <div class="thumb-bullet">🎯 94.8% AI ACCURACY</div>
+      <div class="thumb-bullet">🐋 WHALE ORDER BOOK</div>
+      <div class="thumb-bullet">🚫 ZERO SIGNUP NEEDED</div>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- SCENE 1: REAL HOMEPAGE & MENU TABS             -->
+  <!-- ============================================== -->
+  <div id="scene1">
+    <!-- Interactive Nav Tab Hotspots -->
+    <div id="tabMarkets" class="interactive-element" style="left: 625px; top: 34px; width: 75px; height: 32px;"></div>
+    <div id="tabPredictions" class="interactive-element" style="left: 360px; top: 22px; width: 140px; height: 44px;"></div>
+    <div id="tabWhales" class="interactive-element" style="left: 515px; top: 22px; width: 95px; height: 44px;"></div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- SCENE 2: REAL PREDICTIONS HUB                  -->
+  <!-- ============================================== -->
+  <div id="scene2">
+    <!-- Interactive Bitcoin Card Hotspot -->
+    <div id="cardBitcoin" class="interactive-element" style="left: 58px; top: 650px; width: 964px; height: 80px;"></div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- SCENE 3: REAL BITCOIN DASHBOARD SCROLL         -->
+  <!-- ============================================== -->
+  <div id="scene3">
+    <div class="btc-scroll-container" id="btcScrollContainer">
+      <img src="assets/screen_btc_continuous.jpg" class="btc-scroll-img" alt="Bitcoin Prediction Continuous Dashboard">
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- SCENE 4: VIRAL OUTRO CTA OVERLAY               -->
+  <!-- ============================================== -->
+  <div id="scene4">
+    <div class="outro-box">
+      <div class="outro-pill">⚡ 100% FREE FOREVER</div>
+      <h2 style="font-size: 54px; font-weight: 950; color: #fff; margin-bottom: 14px;">
+        START PREDICTING BITCOIN NOW
+      </h2>
+      <p style="font-size: 28px; color: #94a3b8; font-weight: 700;">
+        Zero Signup • Zero Credit Card • 100% Free
+      </p>
+      <div class="outro-domain">bitcoincrypto.tech</div>
+      <br>
+      <div class="outro-btn">
+        <span>👉 TAP LINK IN BIO NOW</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__TARGET_DURATION = 49.8;
+
+    window.__INIT_METADATA = function(meta) {
+      if (meta && meta.duration) {
+        window.__TARGET_DURATION = meta.duration;
+      }
+    };
+
+    // -------------------------------------------------------------
+    // HUMAN PHYSICS TRAJECTORY MATH (MINIMUM-JERK WITH NATURAL ARC)
+    // -------------------------------------------------------------
+    function humanInterpolate(sec, t0, dur, p0, p1, arc = 0) {
+      if (sec <= t0) return { x: p0.x, y: p0.y, moving: false };
+      if (sec >= t0 + dur) return { x: p1.x, y: p1.y, moving: false };
+      const u = (sec - t0) / dur;
+      // Minimum-jerk polynomial trajectory: 10*u^3 - 15*u^4 + 6*u^5
+      const ease = u * u * u * (u * (u * 6 - 15) + 10);
+      const dx = p1.x - p0.x;
+      const dy = p1.y - p0.y;
+      // Perpendicular arc for natural organic hand motion
+      const perpX = -dy * 0.12 * Math.sin(u * Math.PI) * arc;
+      const perpY = dx * 0.12 * Math.sin(u * Math.PI) * arc;
+      return {
+        x: p0.x + dx * ease + perpX,
+        y: p0.y + dy * ease + perpY,
+        moving: true
+      };
+    }
+
+    // Stepped Inertia Scroll for mouse-wheel flicks
+    function getSteppedScroll(sec) {
+      // Wheel flick 1: 31.0s - 32.5s -> 0 to 700px
+      if (sec < 31.0) return 0;
+      if (sec >= 31.0 && sec < 32.5) {
+        const u = (sec - 31.0) / 1.5;
+        const ease = 1 - Math.pow(1 - u, 3); // inertia ease-out
+        return ease * 700;
+      }
+      // Hold between 32.5s and 36.5s at 700px
+      if (sec >= 32.5 && sec < 36.5) return 700;
+      // Wheel flick 2: 36.5s - 38.0s -> 700px to 1150px
+      if (sec >= 36.5 && sec < 38.0) {
+        const u = (sec - 36.5) / 1.5;
+        const ease = 1 - Math.pow(1 - u, 3);
+        return 700 + ease * 450;
+      }
+      // Hold after 38.0s at 1150px
+      return 1150;
+    }
+
+    window.__renderFrame = function(sec) {
+      const duration = window.__TARGET_DURATION || 49.8;
+      const progress = Math.min(1.0, Math.max(0, sec / duration));
+
+      // 1. Progress Bar
+      document.getElementById("progressBar").style.width = (progress * 100) + "%";
+
+      // 2. Elements Cache
+      const s0 = document.getElementById("scene0");
+      const s1 = document.getElementById("scene1");
+      const s2 = document.getElementById("scene2");
+      const s3 = document.getElementById("scene3");
+      const s4 = document.getElementById("scene4");
+
+      const cursor = document.getElementById("virtualCursor");
+      const cursorArrow = document.getElementById("cursorArrow");
+      const cursorPointer = document.getElementById("cursorPointer");
+      const ripple = document.getElementById("clickShockwave");
+      const banner = document.getElementById("stepBanner");
+      const stepTitle = document.getElementById("stepTitle");
+      const stepAction = document.getElementById("stepAction");
+      const targetBox = document.getElementById("targetBox");
+      const scrollBox = document.getElementById("btcScrollContainer");
+
+      const tabMarkets = document.getElementById("tabMarkets");
+      const tabPreds = document.getElementById("tabPredictions");
+      const tabWhales = document.getElementById("tabWhales");
+      const cardBitcoin = document.getElementById("cardBitcoin");
+
+      // Reset dynamic states
+      ripple.classList.remove("active-ripple");
+      ripple.classList.remove("gold-ripple");
+      cursor.classList.remove("clicking");
+      cursorArrow.style.display = "block";
+      cursorPointer.style.display = "none";
+      tabMarkets.className = "interactive-element";
+      tabPreds.className = "interactive-element";
+      tabWhales.className = "interactive-element";
+      cardBitcoin.className = "interactive-element";
+
+      // Scene Timings matching exact voiceover audio:
+      const tThumb = 1.8;
+      const tScene1 = 18.5;
+      const tScene2 = 26.5;
+      const tScene3 = 43.0;
+
+      // -------------------------------------------------------------
+      // SCENE 0: VIRAL 4K THUMBNAIL (0.0s - 1.8s)
+      // -------------------------------------------------------------
+      if (sec < tThumb) {
+        s0.style.display = "flex";
+        s1.style.display = "none";
+        s2.style.display = "none";
+        s3.style.display = "none";
+        s4.style.display = "none";
+
+        banner.style.display = "none";
+        cursor.style.display = "none";
+        targetBox.style.display = "none";
+      }
+
+      // -------------------------------------------------------------
+      // SCENE 1: REAL HOMEPAGE & MENU TABS (1.8s - 18.5s)
+      // -------------------------------------------------------------
+      else if (sec < tScene1) {
+        s0.style.display = "none";
+        s1.style.display = "block";
+        s2.style.display = "none";
+        s3.style.display = "none";
+        s4.style.display = "none";
+
+        banner.style.display = "flex";
+        cursor.style.display = "block";
+
+        if (sec < 8.5) {
+          // Step 1: Open website (1.8s - 8.5s)
+          stepTitle.innerHTML = "<span>STEP 1: OPEN WEBSITE</span>";
+          stepAction.innerText = "bitcoincrypto.tech";
+          targetBox.style.display = "none";
+
+          // Human mouse glides up into viewport in 0.6s, then settles naturally
+          const p = humanInterpolate(sec, 2.2, 0.7, { x: 540, y: 1400 }, { x: 520, y: 750 }, 0.4);
+          const jitterX = Math.sin(sec * 12) * 1.5;
+          const jitterY = Math.cos(sec * 10) * 1.5;
+          cursor.style.left = (p.x + jitterX) + "px";
+          cursor.style.top = (p.y + jitterY) + "px";
+        } else {
+          // Step 2: Front Menu Tabs -> Highlight & Click Predictions
+          stepTitle.innerHTML = "<span>STEP 2: FRONT MENU TABS</span>";
+          stepAction.innerText = 'Click "Predictions AI"';
+
+          // Highlight reticle around Predictions tab
+          targetBox.style.display = "block";
+          targetBox.style.left = "345px";
+          targetBox.style.top = "18px";
+          targetBox.style.width = "170px";
+          targetBox.style.height = "52px";
+          targetBox.style.borderColor = "#00f0ff";
+
+          // Human mouse gestures across the top menu tabs:
+          let curPos = { x: 425, y: 44 };
+          if (sec < 9.3) {
+            curPos = humanInterpolate(sec, 8.5, 0.7, { x: 520, y: 750 }, { x: 660, y: 48 }, -0.5);
+          } else if (sec < 11.2) {
+            // Hovering over Markets tab
+            curPos = { x: 660 + Math.sin(sec * 5) * 2, y: 48 + Math.cos(sec * 4) * 1.5 };
+            tabMarkets.classList.add("hovered");
+            cursorArrow.style.display = "none";
+            cursorPointer.style.display = "block";
+          } else if (sec < 11.7) {
+            // Gliding across to Whale Orders
+            curPos = humanInterpolate(sec, 11.2, 0.45, { x: 660, y: 48 }, { x: 560, y: 44 }, 0.2);
+            tabWhales.classList.add("hovered");
+            cursorArrow.style.display = "none";
+            cursorPointer.style.display = "block";
+          } else if (sec < 13.0) {
+            curPos = { x: 560 + Math.sin(sec * 5) * 1.5, y: 44 };
+            tabWhales.classList.add("hovered");
+            cursorArrow.style.display = "none";
+            cursorPointer.style.display = "block";
+          } else if (sec < 13.8) {
+            // Brisk flick to Predictions tab (0.35s!)
+            curPos = humanInterpolate(sec, 13.0, 0.38, { x: 560, y: 44 }, { x: 425, y: 44 }, -0.3);
+            tabPreds.classList.add("hovered");
+            cursorArrow.style.display = "none";
+            cursorPointer.style.display = "block";
+          } else {
+            // Settled on Predictions AI tab
+            curPos = { x: 425 + Math.sin(sec * 4) * 1.2, y: 44 + Math.cos(sec * 3) * 1.0 };
+            tabPreds.classList.add("hovered");
+            cursorArrow.style.display = "none";
+            cursorPointer.style.display = "block";
+
+            // Click shockwave pulse at 16.5s - 17.8s
+            if (sec >= 16.5 && sec < 17.8) {
+              cursor.classList.add("clicking");
+              tabPreds.classList.add("clicked");
+              ripple.style.left = "425px";
+              ripple.style.top = "44px";
+              ripple.classList.add("active-ripple");
+            }
+          }
+
+          cursor.style.left = curPos.x + "px";
+          cursor.style.top = curPos.y + "px";
+        }
+      }
+
+      // -------------------------------------------------------------
+      // SCENE 2: REAL PREDICTIONS HUB (18.5s - 26.5s)
+      // -------------------------------------------------------------
+      else if (sec < tScene2) {
+        s0.style.display = "none";
+        s1.style.display = "none";
+        s2.style.display = "block";
+        s3.style.display = "none";
+        s4.style.display = "none";
+
+        banner.style.display = "flex";
+        cursor.style.display = "block";
+
+        stepTitle.innerHTML = "<span>STEP 3: SELECT BITCOIN</span>";
+        stepAction.innerText = 'Choose "BTC $84,050"';
+
+        // Highlight Bitcoin card in Predictions Hub
+        targetBox.style.display = "block";
+        targetBox.style.left = "58px";
+        targetBox.style.top = "1240px";
+        targetBox.style.width = "964px";
+        targetBox.style.height = "165px";
+        targetBox.style.borderColor = "#ffd700";
+
+        // Human moves mouse briskly from top nav down to Bitcoin row in 0.75s!
+        let curPos = { x: 140, y: 1310 };
+        if (sec < 19.8) {
+          curPos = { x: 425 + Math.sin(sec * 5) * 2, y: 120 + Math.cos(sec * 4) * 2 };
+        } else if (sec < 20.6) {
+          curPos = humanInterpolate(sec, 19.8, 0.75, { x: 425, y: 120 }, { x: 140, y: 1310 }, 0.5);
+        } else {
+          curPos = { x: 140 + Math.sin(sec * 4) * 1.5, y: 1310 + Math.cos(sec * 4) * 1.2 };
+          cardBitcoin.classList.add("hovered-gold");
+          cursorArrow.style.display = "none";
+          cursorPointer.style.display = "block";
+
+          // Click shockwave pulse at 22.0s - 23.5s
+          if (sec >= 22.0 && sec < 23.5) {
+            cursor.classList.add("clicking");
+            cardBitcoin.classList.add("clicked");
+            ripple.classList.add("gold-ripple");
+            ripple.style.left = "140px";
+            ripple.style.top = "1310px";
+            ripple.classList.add("active-ripple");
+          }
+        }
+
+        cursor.style.left = curPos.x + "px";
+        cursor.style.top = curPos.y + "px";
+      }
+
+      // -------------------------------------------------------------
+      // SCENE 3: REAL BITCOIN DASHBOARD SCROLL (26.5s - 43.0s)
+      // -------------------------------------------------------------
+      else if (sec < tScene3) {
+        s0.style.display = "none";
+        s1.style.display = "none";
+        s2.style.display = "none";
+        s3.style.display = "block";
+        s4.style.display = "none";
+
+        banner.style.display = "flex";
+        cursor.style.display = "block";
+
+        stepTitle.innerHTML = "<span>AI PRICE PREDICTIONS</span>";
+        stepAction.innerText = "98.8% AI Confluence";
+
+        // Seamless Stepped Mouse-Wheel Inertia Scroll
+        const scrollOffset = getSteppedScroll(sec);
+        scrollBox.style.transform = `translateY(-${scrollOffset}px)`;
+
+        // Targeted pointing to exact metrics matching voiceover
+        let curPos = { x: 540, y: 700 };
+
+        if (sec < 28.5) {
+          // Pointing at Bitcoin AI Header & 98.8% AI Confluence Pill
+          targetBox.style.display = "block";
+          targetBox.style.left = "48px";
+          targetBox.style.top = (310 - scrollOffset) + "px";
+          targetBox.style.width = "984px";
+          targetBox.style.height = "240px";
+          targetBox.style.borderColor = "#00f0ff";
+
+          curPos = humanInterpolate(sec, 26.5, 0.65, { x: 140, y: 1310 }, { x: 440, y: 360 }, -0.4);
+          cursorArrow.style.display = "none";
+          cursorPointer.style.display = "block";
+        } else if (sec < 32.5) {
+          // Pointing at 24-HOUR HORIZON ($89,800.00) Card
+          targetBox.style.display = "block";
+          targetBox.style.left = "32px";
+          targetBox.style.top = (820 - scrollOffset) + "px";
+          targetBox.style.width = "325px";
+          targetBox.style.height = "310px";
+          targetBox.style.borderColor = "#00ff88";
+
+          curPos = humanInterpolate(sec, 28.5, 0.55, { x: 440, y: 360 }, { x: 190, y: (920 - scrollOffset) }, 0.3);
+          cursorArrow.style.display = "none";
+          cursorPointer.style.display = "block";
+        } else if (sec < 36.5) {
+          // Pointing at Dynamic Support & Stop Loss ($86,400.00) in Table
+          targetBox.style.display = "block";
+          targetBox.style.left = "32px";
+          targetBox.style.top = (1755 - scrollOffset) + "px";
+          targetBox.style.width = "1016px";
+          targetBox.style.height = "68px";
+          targetBox.style.borderColor = "#ff0055";
+
+          curPos = humanInterpolate(sec, 32.5, 0.55, { x: 190, y: 920 }, { x: 240, y: (1790 - scrollOffset) }, -0.3);
+          cursorArrow.style.display = "none";
+          cursorPointer.style.display = "block";
+        } else {
+          // Pointing at 1. Order Book Depth & Liquidity Imbalances Card
+          targetBox.style.display = "block";
+          targetBox.style.left = "48px";
+          targetBox.style.top = (2080 - scrollOffset) + "px";
+          targetBox.style.width = "470px";
+          targetBox.style.height = "340px";
+          targetBox.style.borderColor = "#00f0ff";
+
+          curPos = humanInterpolate(sec, 37.0, 0.6, { x: 240, y: (1790 - 700) }, { x: 280, y: (2200 - scrollOffset) }, 0.4);
+          cursorArrow.style.display = "none";
+          cursorPointer.style.display = "block";
+        }
+
+        cursor.style.left = curPos.x + "px";
+        cursor.style.top = curPos.y + "px";
+      }
+
+      // -------------------------------------------------------------
+      // SCENE 4: VIRAL OUTRO CTA OVERLAY (43.0s - End)
+      // -------------------------------------------------------------
+      else {
+        s0.style.display = "none";
+        s1.style.display = "none";
+        s2.style.display = "none";
+        s3.style.display = "none";
+        s4.style.display = "flex";
+
+        banner.style.display = "none";
+        cursor.style.display = "none";
+        targetBox.style.display = "none";
+      }
+    };
+  </script>
+</body>
+</html>

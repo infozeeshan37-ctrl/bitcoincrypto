@@ -213,9 +213,8 @@ async function publishSingleShort(categoryOverride, isDryRun, keepVideo, publish
       snapchatSpotlight: snapchatResult?.success ? "published" : null
     });
 
-    if (!keepVideo) {
-      try { fs.unlinkSync(videoPath); } catch (_) {}
-    }
+    // Keep video preserved on disk for user access
+    console.log(`📁 Video permanently preserved at: ${videoPath}`);
 
     return {
       success: !!(snapchatResult && snapchatResult.success),
@@ -247,9 +246,8 @@ async function publishSingleShort(categoryOverride, isDryRun, keepVideo, publish
       instagramReel: instagramResult?.permalink || (isFutureSchedule ? "Scheduled in Queue" : null)
     });
 
-    if (!keepVideo) {
-      try { fs.unlinkSync(videoPath); } catch (_) {}
-    }
+    // Keep video preserved on disk for user access
+    console.log(`📁 Video permanently preserved at: ${videoPath}`);
 
     return {
       success: !!instagramResult,
@@ -326,9 +324,8 @@ async function publishSingleShort(categoryOverride, isDryRun, keepVideo, publish
     snapchatSpotlight: snapchatResult?.success ? "published" : null
   });
 
-  if (!keepVideo && success) {
-    try { fs.unlinkSync(videoPath); } catch (_) {}
-  }
+  // Keep video permanently preserved on disk
+  console.log(`📁 Video permanently preserved at: ${videoPath}`);
 
   if (success) {
     return {

@@ -23,6 +23,11 @@ export async function recordWebsiteVideo(targetUrl, targetDuration = 25, outputP
   const framesDir = path.resolve(outputDir, `frames_${Date.now()}`);
   if (!fs.existsSync(framesDir)) fs.mkdirSync(framesDir, { recursive: true });
 
+  const isTutorial = (metadata?.category || "").toLowerCase().includes("how_to_find") ||
+                     (metadata?.category || "").toLowerCase().includes("tutorial") ||
+                     (metadata?.category || "").toLowerCase().includes("step-by-step") ||
+                     (metadata?.template || "") === "step_by_step" ||
+                     (metadata?.targetUrl || "").includes("/predictions/bitcoin");
   const isCpi = (metadata?.category || "").toLowerCase().includes("cpi") || (metadata?.targetUrl || "").includes("/cpi");
   const isFiveMin = (metadata?.category || "").toLowerCase().includes("5min") ||
                     (metadata?.category || "").toLowerCase().includes("arena") ||
@@ -32,13 +37,16 @@ export async function recordWebsiteVideo(targetUrl, targetDuration = 25, outputP
                   (metadata?.category || "").toLowerCase().includes("website") ||
                   (metadata?.template || "") === "website_intro";
 
+  const tutorialTemplate = path.resolve(process.cwd(), "scripts/templates/stepByStepWebsiteTutorial.html");
   const cpiTemplate = path.resolve(process.cwd(), "scripts/templates/cpiFeatureShort.html");
   const fiveMinTemplate = path.resolve(process.cwd(), "scripts/templates/fiveMinutePredictionShowcase.html");
   const introTemplate = path.resolve(process.cwd(), "scripts/templates/websiteIntroShowcase.html");
   const defaultTemplate = path.resolve(process.cwd(), "scripts/templates/viralShortTemplate.html");
 
   let templatePath = defaultTemplate;
-  if (isIntro && fs.existsSync(introTemplate)) {
+  if (isTutorial && fs.existsSync(tutorialTemplate)) {
+    templatePath = tutorialTemplate;
+  } else if (isIntro && fs.existsSync(introTemplate)) {
     templatePath = introTemplate;
   } else if (isFiveMin && fs.existsSync(fiveMinTemplate)) {
     templatePath = fiveMinTemplate;

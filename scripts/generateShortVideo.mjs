@@ -111,8 +111,8 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-; Active word viral karaoke subtitles (Center-middle sweet spot, ultra-bold, thick black stroke with deep shadow & scale bounce)
-Style: ViralKaraoke,Arial Black,136,&H00FFFFFF,&H00000000,&H00000000,&HE0000000,1,0,0,0,100,100,2,0,1,16,6,2,80,80,840,1
+; Active word viral karaoke subtitles (Lower-third sweet spot, ultra-bold, thick black stroke with deep shadow & scale bounce)
+Style: ViralKaraoke,Arial Black,136,&H00FFFFFF,&H00000000,&H00000000,&HE0000000,1,0,0,0,100,100,2,0,1,16,6,2,80,80,480,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
