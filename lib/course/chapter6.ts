@@ -191,7 +191,7 @@ export const chapter6: CourseChapter = {
         "Smart money algorithms know this. When you see two or more clean candle wicks touching the exact same dollar price, understand that this is deliberately engineered liquidity. Retail traders place their stop losses just 10 to 20 dollars beyond that level.",
         "Institutions will intentionally push price through those Equal Highs or Equal Lows to trigger all resting stops, collect the liquidity, and instantly reverse the market in the opposite direction."
       ],
-      proTip: "Whenever you spot clean Equal Highs on a 1-Hour chart, DO NOT short them. Target them as your take-profit level for a long trade, because price is almost guaranteed to sweep through them."
+      proTip: "Whenever you spot clean Equal Highs on a 1-Hour chart, be cautious about shorting them directly—they frequently act as liquidity targets that price sweeps through before reversing."
     },
     {
       id: "c6-l9",

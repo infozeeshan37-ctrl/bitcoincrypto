@@ -204,17 +204,17 @@ export const chapter9: CourseChapter = {
       slug: "basis-trading-cash-and-carry",
       chapterNumber: "09",
       lessonNumber: 9,
-      title: "9. Basis Trading & Cash-and-Carry Arbitrage: Institutional Risk-Free Yield",
+      title: "9. Basis Trading & Cash-and-Carry Arbitrage: Delta-Neutral Strategy",
       duration: "5 mins",
       keyConcepts: [
         "Basis: The premium of quarterly futures prices over spot price",
         "Cash-and-Carry trade: Buying spot BTC and shorting equal-dollar quarterly futures",
-        "Delta-neutral yield: Locking in 8% to 18% annualized USD returns with zero price exposure"
+        "Delta-neutral yield: Capturing futures-spot spread with reduced directional price exposure"
       ],
       content: [
-        "Institutional desks (such as Wall Street hedge funds and family offices) rarely gamble on directional price predictions. Instead, they generate billions in risk-free yield through the Cash-and-Carry Basis Trade.",
-        "In a bullish market, futures contracts trade at a premium to spot because traders are willing to pay extra for deferred payment. For example, if spot BTC is $95,000, 3-month futures might trade at $98,000 (a $3,000 premium).",
-        "An institutional fund buys 10 BTC in spot and simultaneously sells 10 BTC worth of 3-month futures. Because their position is 100% delta-neutral (any drop in spot is exactly offset by gains in the short futures), they bear zero price risk. When the futures contract expires in 3 months, it converges to spot, and the fund pockets the $3,000 spread risk-free."
+        "Institutional desks (such as hedge funds and family offices) often prefer non-directional strategies over pure price speculation, using structures like the Cash-and-Carry Basis Trade.",
+        "In a bullish market, futures contracts trade at a premium to spot because traders are willing to pay extra for deferred settlement. For example, if spot BTC is $95,000, 3-month futures might trade at $98,000 (a $3,000 premium).",
+        "An institutional fund buys 10 BTC in spot and simultaneously sells 10 BTC worth of 3-month futures. Because the position is delta-neutral, directional price swings are hedged, and when the futures contract converges to spot at expiration, the fund captures the $3,000 spread (minus trading fees, funding, and counterparty risks)."
       ],
       formula: {
         name: "Annualized Basis Yield",

@@ -8,6 +8,7 @@ out/
 .vercel
 tmp_shorts/
 logs/
+scratch/
 .snapchat_profile/
 data/
 *.tsbuildinfo

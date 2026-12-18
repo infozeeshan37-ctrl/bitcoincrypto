@@ -1,0 +1,15 @@
+# Exclude local automation, video generation, and temporary files from Vercel deployments
+tmp_shorts/
+scratch/
+logs/
+scripts/
+assets/
+docs/
+.snapchat_profile/
+.git/
+*.mp4
+*.mp3
+*.log
+*.tsbuildinfo
+AGENTS.md
+CLAUDE.md

@@ -76,7 +76,7 @@ export const chapter4: CourseChapter = {
         math: "\\text{Realized Cap} = \\sum_{i=1}^{N} (\\text{UTXO}_i \\times P_{\\text{last moved}, i})",
         explanation: "Aggregated across all unspent transaction outputs. Dividing by circulating supply gives the network's aggregate break-even price."
       },
-      proTip: "The Realized Price acts as an iron-clad macro floor. Buying whenever Bitcoin trades below its Realized Price has yielded a 100% win rate across all historical 2-year holding periods."
+      proTip: "The Realized Price acts as a historically significant macro support zone. Trading below Realized Price has historically marked deep-value accumulation periods across multi-year cycles, though past performance does not guarantee future results."
     },
     {
       id: "c4-l3",
@@ -169,17 +169,17 @@ export const chapter4: CourseChapter = {
       slug: "hash-ribbons-miner-capitulation",
       chapterNumber: "04",
       lessonNumber: 7,
-      title: "7. Hash Ribbons & Miner Capitulation: Historically Infallible Buy Signals",
+      title: "7. Hash Ribbons & Miner Capitulation: Cycle Recovery Signals",
       duration: "6 mins",
       keyConcepts: [
         "30-day and 60-day moving averages of Bitcoin Network Hash Rate",
         "Miner distress: When operational costs exceed block reward revenue",
-        "The capitulation crossover buy signal and historical 100% win rate"
+        "The capitulation crossover recovery signal in historical cycle analysis"
       ],
       content: [
         "Miners have significant fixed fiat expenses (electricity contracts, hardware amortization, facility hosting). When spot prices collapse, uncompetitive miners operate at a loss, forcing them to liquidate their BTC treasury reserves and shut down mining rigs.",
         "This miner capitulation causes the 30-day moving average of Hash Rate to cross below the 60-day moving average, signaling that mining rigs are being powered down.",
-        "Once weak miners are fully flushed out, hash rate recovers. When the 30-day MA crosses back above the 60-day MA alongside a 10-day price momentum recovery, the Hash Ribbon Buy Signal prints. Historically, this has marked the final bottom of every major cycle with zero false macro buy signals."
+        "Once weak miners are fully flushed out, hash rate recovers. When the 30-day MA crosses back above the 60-day MA alongside a 10-day price momentum recovery, the Hash Ribbon signal prints. Historically, this has often aligned with late-stage cycle bottoms, though traders still combine it with macro liquidity and risk management."
       ],
       formula: {
         name: "Hash Ribbon Capitulation Trigger",

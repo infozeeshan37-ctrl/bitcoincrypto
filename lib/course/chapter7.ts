@@ -112,7 +112,7 @@ export const chapter7: CourseChapter = {
       content: [
         "Created by John Bollinger, Bollinger Bands enclose price within an envelope defined by volatility: an upper band and lower band plotted 2 standard deviations away from a 20-period simple moving average.",
         "Because standard deviation is a pure measure of volatility, the bands widen during volatile periods and contract during quiet consolidation ranges.",
-        "The Bollinger Squeeze is one of the most powerful setups in crypto: when the bandwidth contracts to its narrowest level in weeks or months, volatility has been compressed like a coiled spring. An explosive directional breakout is mathematically guaranteed to follow."
+        "The Bollinger Squeeze is a widely studied volatility setup in crypto: when the bandwidth contracts to its narrowest level in weeks or months, volatility has been compressed like a coiled spring, often preceding a sharp directional expansion."
       ],
       formula: {
         name: "Bollinger Bands Equation",
