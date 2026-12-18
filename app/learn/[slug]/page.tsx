@@ -60,7 +60,7 @@ export async function generateMetadata({
       canonical: `/learn/${article.slug}`,
     },
     robots: {
-      index: false,
+      index: true,
       follow: true,
     },
     openGraph: {

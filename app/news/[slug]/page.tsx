@@ -67,7 +67,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       canonical: `https://www.bitcoincrypto.tech/news/${article.slug}`,
     },
     robots: {
-      index: false,
+      index: true,
       follow: true,
     },
     openGraph: {

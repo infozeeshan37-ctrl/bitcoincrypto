@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { articles } from "@/lib/blogData";
 import { authors } from "@/lib/authorsData";
+import { coinPredictions } from "@/lib/coinPredictionsData";
+import { conceptGuides } from "@/lib/conceptsData";
+import { allArticles } from "@/lib/courseData";
+import { getUniqueNewsArticles } from "@/lib/newsArchive";
 
 export const dynamic = "force-dynamic";
 
@@ -54,12 +58,20 @@ function getAllSiteUrls(): string[] {
   const toolRoutes = dedicatedToolSlugs.map((slug) => `${baseUrl}/tools/${slug}`);
   const blogRoutes = articles.map((a) => `${baseUrl}/blog/${a.slug}`);
   const authorRoutes = authors.map((au) => `${baseUrl}/authors/${au.slug}`);
+  const predictionRoutes = coinPredictions.map((c) => `${baseUrl}/predictions/${c.slug}`);
+  const conceptRoutes = conceptGuides.map((g) => `${baseUrl}/concepts/${g.slug}`);
+  const lessonRoutes = allArticles.map((l) => `${baseUrl}/learn/${l.slug}`);
+  const newsRoutes = getUniqueNewsArticles().map((n) => `${baseUrl}/news/${n.slug}`);
 
   return [
     ...staticRoutes,
     ...toolRoutes,
     ...blogRoutes,
     ...authorRoutes,
+    ...predictionRoutes,
+    ...conceptRoutes,
+    ...lessonRoutes,
+    ...newsRoutes,
   ];
 }
 

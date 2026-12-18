@@ -6,6 +6,7 @@ import { coinPredictions } from "@/lib/coinPredictionsData";
 import { conceptGuides } from "@/lib/conceptsData";
 import { authors } from "@/lib/authorsData";
 import { courseChapters } from "@/lib/courseData";
+import { getUniqueNewsArticles } from "@/lib/newsArchive";
 import {
   Compass,
   Cpu,
@@ -479,6 +480,40 @@ export default function HtmlSitemapPage() {
                 </p>
                 <span className="text-[10px] font-mono text-slate-400 block mt-2">
                   {policy.href}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* 9. Crypto News & Macroeconomic Intelligence Archive */}
+        <section id="news-archive" className="space-y-4">
+          <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+            <div className="flex items-center gap-2">
+              <Activity className="w-5 h-5 text-blue-500" />
+              <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+                9. Crypto News &amp; Macroeconomic Archive ({getUniqueNewsArticles().length} Reports)
+              </h2>
+            </div>
+            <Link href="/news" className="text-xs font-bold text-blue-500 hover:underline">
+              Live News Wire &rarr;
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {getUniqueNewsArticles().map((newsItem) => (
+              <Link
+                key={newsItem.slug}
+                href={`/news/${newsItem.slug}`}
+                className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400/60 transition group shadow-xs flex flex-col justify-between gap-1.5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300">
+                    {newsItem.category}
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-500 shrink-0" />
+                </div>
+                <span className="font-bold text-xs text-slate-900 dark:text-white group-hover:text-blue-500 transition line-clamp-2">
+                  {newsItem.title}
                 </span>
               </Link>
             ))}

@@ -765,7 +765,7 @@ export default function FearGreedIndexTool() {
                 Bitcoin has exhibited a 0.82 correlation with Global M2 money supply growth over the past 10 years. Rising central bank balance sheets directly suppress Fear metrics and elevate Greed.
               </p>
               <Link
-                href="/concepts/stock-to-flow-vs-m2"
+                href="/concepts/bitcoin-stock-to-flow-vs-global-m2-liquidity"
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-600 dark:text-amber-400 hover:underline"
               >
                 <span>Read Stock-to-Flow vs M2 Quantitative Report &rarr;</span>

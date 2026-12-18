@@ -71,6 +71,16 @@ const nextConfig = {
         destination: "/learn",
         permanent: true,
       },
+      {
+        source: "/concepts/stock-to-flow-vs-m2",
+        destination: "/concepts/bitcoin-stock-to-flow-vs-global-m2-liquidity",
+        permanent: true,
+      },
+      {
+        source: "/blog/on-chain-metrics-mvrv-sopr-explained",
+        destination: "/blog/on-chain-valuation-metrics-mvrv-and-sopr",
+        permanent: true,
+      },
     ];
   },
 };

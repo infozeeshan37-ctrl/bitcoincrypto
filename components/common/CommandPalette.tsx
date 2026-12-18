@@ -832,7 +832,7 @@ export const ALL_SEARCH_ITEMS: SearchItem[] = [
     title: "On-Chain Valuation Metrics: MVRV, SOPR & Realized Cap",
     subtitle: "Deconstructing spent output profit ratios, realized cap tiers, and long-term holder behavior",
     category: "Research",
-    href: "/blog/on-chain-metrics-mvrv-sopr-explained",
+    href: "/blog/on-chain-valuation-metrics-mvrv-and-sopr",
     icon: BookOpen,
     badge: "ON-CHAIN METRICS",
     keywords: ["mvrv paper", "sopr", "realized cap", "on chain valuation", "hodler metrics"]
