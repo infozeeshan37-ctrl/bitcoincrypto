@@ -24,10 +24,10 @@ import {
 
 export const metadata: Metadata = {
   title: {
-    absolute: "BitcoinCrypto.tech | CoinGlass Liquidation Heatmap, AI Predictions & Crypto Derivatives Suite",
+    absolute: "BitcoinCrypto.tech — Free Crypto Liquidation Heatmap, Order Book & AI Tools",
   },
   description:
-    "BitcoinCrypto.tech is an open-access educational cryptocurrency research terminal and market intelligence suite. Explore Level-2 order book depth, CoinGlass liquidation heatmaps, algorithmic momentum models, US CPI macro telemetry, and simulated paper trading.",
+    "Free real-time crypto liquidation heatmap, Level-2 order book CVD scanner, whale order radar, US CPI tracker, and DCA simulator for traders and researchers.",
   keywords: [
     "bitcoincrypto.tech",
     "cryptocurrency research terminal",
@@ -174,7 +174,7 @@ export default function HomePage() {
               <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
                 Multi-exchange 2D spectrogram liquidation heatmap, resting leverage pools, 24h hourly wipeout cascades, and top 10 short squeeze hazard screener across Binance, Bybit, and OKX.
               </p>
-              <Link href="/tools/liquidation-heatmap" className="text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline inline-flex items-center gap-1">
+              <Link href="/coinglass" className="text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline inline-flex items-center gap-1">
                 Open Liquidation Heatmap <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -211,6 +211,62 @@ export default function HomePage() {
               </Link>
             </div>
 
+          </div>
+
+          {/* Featured Research Guides (Direct Internal Links to High-Intent Long-Form Guides) */}
+          <div className="pt-8 border-t border-slate-200/70 dark:border-slate-800/80 space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div>
+                <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+                  Featured Quantitative Research &amp; Trading Guides
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                  In-depth institutional guides on liquidation cascades, order flow CVD, US CPI macro impact, and risk management.
+                </p>
+              </div>
+              <Link href="/blog" className="text-xs font-bold text-amber-600 dark:text-amber-400 hover:underline inline-flex items-center gap-1 flex-shrink-0">
+                Read All 22 Research Guides <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <Link href="/blog/how-bitcoin-liquidation-cascades-work-coinglass-guide" className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-rose-400/60 transition group">
+                <span className="text-[10px] font-mono font-bold uppercase text-rose-600 dark:text-rose-400">Derivatives Guide</span>
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white mt-1 group-hover:text-amber-500 transition">
+                  How Bitcoin Liquidation Cascades Actually Work (CoinGlass Guide)
+                </h3>
+              </Link>
+              <Link href="/blog/understanding-cumulative-volume-delta-cvd-for-beginners" className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-amber-400/60 transition group">
+                <span className="text-[10px] font-mono font-bold uppercase text-amber-600 dark:text-amber-400">Order Flow</span>
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white mt-1 group-hover:text-amber-500 transition">
+                  Understanding Cumulative Volume Delta (CVD) for Beginners
+                </h3>
+              </Link>
+              <Link href="/blog/how-us-cpi-data-affects-bitcoin-price-complete-guide" className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-400/60 transition group">
+                <span className="text-[10px] font-mono font-bold uppercase text-cyan-600 dark:text-cyan-400">Macro Playbook</span>
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white mt-1 group-hover:text-amber-500 transition">
+                  How US CPI Data Affects Bitcoin Price: Complete Macro Playbook
+                </h3>
+              </Link>
+              <Link href="/blog/crypto-funding-rates-masterclass-basis-arbitrage-market-tops" className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-purple-400/60 transition group">
+                <span className="text-[10px] font-mono font-bold uppercase text-purple-600 dark:text-purple-400">Perpetual Futures</span>
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white mt-1 group-hover:text-amber-500 transition">
+                  Crypto Funding Rates Masterclass &amp; Basis Arbitrage
+                </h3>
+              </Link>
+              <Link href="/blog/bitcoin-dca-strategy-math-dynamic-value-averaging-halving-cycles" className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-400/60 transition group">
+                <span className="text-[10px] font-mono font-bold uppercase text-emerald-600 dark:text-emerald-400">Portfolio Math</span>
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white mt-1 group-hover:text-amber-500 transition">
+                  Bitcoin Dollar-Cost Averaging (DCA) Math Across Halving Cycles
+                </h3>
+              </Link>
+              <Link href="/blog/risk-management-and-position-sizing-in-crypto-kelly-criterion" className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400/60 transition group">
+                <span className="text-[10px] font-mono font-bold uppercase text-indigo-600 dark:text-indigo-400">Risk Management</span>
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white mt-1 group-hover:text-amber-500 transition">
+                  Position Sizing in Crypto: The Kelly Criterion &amp; Capital Preservation
+                </h3>
+              </Link>
+            </div>
           </div>
 
         </div>
