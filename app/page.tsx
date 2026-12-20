@@ -4,7 +4,7 @@ import LiveEcosystemOverview from "@/components/home/LiveEcosystemOverview";
 import TrustSecurity from "@/components/home/TrustSecurity";
 import NewsletterCTA from "@/components/home/NewsletterCTA";
 import HomeEditorialGuide from "@/components/home/HomeEditorialGuide";
-import { HomePageJsonLd } from "@/components/seo/JsonLd";
+import { HomePageJsonLd, FAQJsonLd } from "@/components/seo/JsonLd";
 import Link from "next/link";
 import {
   Activity,
@@ -83,11 +83,31 @@ export const metadata: Metadata = {
   },
 };
 
+const HOME_FAQS = [
+  {
+    q: "What is BitcoinCrypto.tech and is it free to use?",
+    a: "BitcoinCrypto.tech is a free, open-access educational cryptocurrency market intelligence platform. It provides real-time CoinGlass-style liquidation heatmaps, Level-2 order book depth, institutional whale order tracking, US CPI macroeconomic modeling, 100 masterclass lessons, and simulated paper-trading calculators without paywalls or subscriptions."
+  },
+  {
+    q: "How does the CoinGlass Liquidation Heatmap work?",
+    a: "The liquidation heatmap models price levels where leveraged perpetual futures positions (Longs and Shorts) across major derivatives exchanges like Binance, Bybit, and OKX are likely to face forced margin liquidation. Clusters of high resting leverage act as liquidity magnets during high-volatility sweeps."
+  },
+  {
+    q: "Are the AI crypto price predictions financial advice or a betting platform?",
+    a: "No. BitcoinCrypto.tech is strictly an educational research and quantitative analytics publisher. We do not provide financial advice, investment solicitations, brokerage custody, or real-money betting/gambling. All trading bot simulations and price models use virtual paper data for educational study only."
+  },
+  {
+    q: "Where can I learn quantitative technical and fundamental crypto analysis?",
+    a: "You can explore our free Crypto Learn Masterclass (/learn), which features 10 structured chapters and 100 original research articles covering Bitcoin consensus, MVRV Z-Score on-chain valuation, Cumulative Volume Delta (CVD), order book microstructure, and Kelly Criterion risk management."
+  }
+];
+
 export default function HomePage() {
   return (
     <div className="space-y-0">
-      {/* 1. Official Homepage Schema Graph */}
+      {/* 1. Official Homepage Schema Graph & FAQ Rich Snippets */}
       <HomePageJsonLd />
+      <FAQJsonLd faqs={HOME_FAQS} />
 
       {/* 2. Cryptocurrency Trading Suite & Signals Engine Hero */}
       <HomeTradingSuiteHero />
@@ -275,10 +295,39 @@ export default function HomePage() {
       {/* 5. In-Depth Educational Guide & Quantitative Methodology (AdSense High-Value Content) */}
       <HomeEditorialGuide />
 
-      {/* 6. Institutional Trust & Security Protocol */}
+      {/* 6. Homepage FAQ Section (Google Rich Snippets & AdSense Transparency) */}
+      <section className="bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800/80 py-14 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-5xl mx-auto space-y-6">
+          <div className="text-center space-y-2">
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+              Frequently Asked Questions
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+              Clear answers on our quantitative methodology, free tools, and strict educational mandate.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {HOME_FAQS.map((faq) => (
+              <div
+                key={faq.q}
+                className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2 shadow-sm"
+              >
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                  {faq.q}
+                </h3>
+                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                  {faq.a}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Institutional Trust & Security Protocol */}
       <TrustSecurity />
 
-      {/* 7. Intelligence Newsletter Subscription */}
+      {/* 8. Intelligence Newsletter Subscription */}
       <NewsletterCTA />
     </div>
   );

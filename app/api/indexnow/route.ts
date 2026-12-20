@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
 import { articles } from "@/lib/blogData";
-import { authors } from "@/lib/authorsData";
 import { coinPredictions } from "@/lib/coinPredictionsData";
 import { conceptGuides } from "@/lib/conceptsData";
 import { allArticles } from "@/lib/courseData";
@@ -35,12 +34,6 @@ function getAllSiteUrls(): string[] {
     `${baseUrl}/about`,
     `${baseUrl}/contact`,
     `${baseUrl}/privacy`,
-    `${baseUrl}/terms`,
-    `${baseUrl}/disclaimer`,
-    `${baseUrl}/cookie-policy`,
-    `${baseUrl}/sitemap`,
-    `${baseUrl}/llms.txt`,
-    `${baseUrl}/llms-full.txt`,
   ];
 
   const dedicatedToolSlugs = [
@@ -57,7 +50,6 @@ function getAllSiteUrls(): string[] {
   ];
   const toolRoutes = dedicatedToolSlugs.map((slug) => `${baseUrl}/tools/${slug}`);
   const blogRoutes = articles.map((a) => `${baseUrl}/blog/${a.slug}`);
-  const authorRoutes = authors.map((au) => `${baseUrl}/authors/${au.slug}`);
   const predictionRoutes = coinPredictions.map((c) => `${baseUrl}/predictions/${c.slug}`);
   const conceptRoutes = conceptGuides.map((g) => `${baseUrl}/concepts/${g.slug}`);
   const lessonRoutes = allArticles.map((l) => `${baseUrl}/learn/${l.slug}`);
@@ -67,7 +59,6 @@ function getAllSiteUrls(): string[] {
     ...staticRoutes,
     ...toolRoutes,
     ...blogRoutes,
-    ...authorRoutes,
     ...predictionRoutes,
     ...conceptRoutes,
     ...lessonRoutes,
