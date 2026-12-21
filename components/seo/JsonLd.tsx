@@ -744,7 +744,12 @@ export function CPIMacroPageJsonLd() {
         description:
           "Historical US Consumer Price Index (CPI & Core CPI) prints paired with Federal Reserve FOMC interest rate decisions and Bitcoin spot volatility responses.",
         url: "https://www.bitcoincrypto.tech/cpi",
-        creator: { "@id": "https://www.bitcoincrypto.tech/#organization" },
+        license: "https://creativecommons.org/licenses/by-nc/4.0/",
+        creator: {
+          "@type": "Organization",
+          name: "BitcoinCrypto.tech",
+          url: "https://www.bitcoincrypto.tech",
+        },
         isAccessibleForFree: true,
       },
       {
@@ -799,7 +804,12 @@ export function MarketsPageJsonLd() {
         description:
           "Live spot cryptocurrency prices, circulating market capitalizations, 24-hour trading volumes, and Bitcoin dominance analytics.",
         url: "https://www.bitcoincrypto.tech/markets",
-        creator: { "@id": "https://www.bitcoincrypto.tech/#organization" },
+        license: "https://creativecommons.org/licenses/by-nc/4.0/",
+        creator: {
+          "@type": "Organization",
+          name: "BitcoinCrypto.tech",
+          url: "https://www.bitcoincrypto.tech",
+        },
         isAccessibleForFree: true,
       },
     ],
