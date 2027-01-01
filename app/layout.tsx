@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     "best ai crypto prediction tool",
     "binance 5 minute price prediction",
     "ai crypto trading bot",
-    "crypto price prediction 2026",
+    "crypto price prediction 2027",
     "crypto liquidation tracker",
     "binance open interest coinglass",
     "crypto funding rates live",

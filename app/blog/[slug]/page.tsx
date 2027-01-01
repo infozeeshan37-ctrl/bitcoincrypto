@@ -26,7 +26,7 @@ export async function generateMetadata({
 
   if (!article) {
     return {
-      title: "Article Not Found | BitcoinCrypto.tech",
+      title: "Article Not Found",
     };
   }
 

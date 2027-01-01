@@ -61,8 +61,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
-  const title = `${coin.name} (${coin.symbol}) Price Prediction 2026–2030 & Live AI Forecast`;
-  const description = `${coin.name} (${coin.symbol}) price prediction for 2026–2030, 24h, 7d & 30d AI forecast targets, live support/resistance levels, on-chain MVRV metrics, and derivatives confluence.`;
+  const title = `${coin.name} (${coin.symbol}) Price Prediction 2027–2030 & Live AI Forecast`;
+  const description = `${coin.name} (${coin.symbol}) price prediction for 2027–2030, 24h, 7d & 30d AI forecast targets, live support/resistance levels, on-chain MVRV metrics, and derivatives confluence.`;
   const canonicalUrl = `https://www.bitcoincrypto.tech/predictions/${coin.slug}`;
 
   return {
@@ -70,7 +70,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description,
     keywords: [
       `${coin.name.toLowerCase()} price prediction`,
-      `${coin.name.toLowerCase()} price prediction 2026`,
+      `${coin.name.toLowerCase()} price prediction 2027`,
       `${coin.name.toLowerCase()} price prediction 2030`,
       `${coin.symbol.toLowerCase()} price prediction`,
       `${coin.symbol.toLowerCase()} ai forecast`,
