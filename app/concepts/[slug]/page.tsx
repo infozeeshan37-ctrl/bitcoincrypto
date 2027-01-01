@@ -60,7 +60,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       canonical: canonicalUrl,
     },
     robots: {
-      index: true,
+      index: false,
       follow: true,
     },
     openGraph: {
